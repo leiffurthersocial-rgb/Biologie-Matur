@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matura Biologie — Lernsystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDF1EF;
+    --card:#FBFDFB;
+    --ink:#15222A;
+    --ink2:#51636D;
+    --blue:#1F6E8C;
+    --blue-tint:#E4EEF1;
+    --green:#3C8E60;
+    --green-tint:#E2F0E8;
+    --amber:#C07E28;
+    --amber-tint:#F5E9D4;
+    --line:rgba(21,34,42,.12);
+    --line-soft:rgba(21,34,42,.07);
+    --grid:rgba(21,34,42,.045);
+    --shadow:0 1px 2px rgba(21,34,42,.05), 0 8px 24px rgba(21,34,42,.05);
+    --disp:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;
+    --body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'Space Mono','SFMono-Regular',Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+
+  /* ---- top bar ---- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(237,241,239,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;gap:18px;height:56px}
+  .brand{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+  .brand span{color:var(--blue)}
+  .topnav{display:flex;gap:4px;margin-left:auto}
+  .topnav a{
+    font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;
+    color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:6px;
+  }
+  .topnav a:hover{background:var(--blue-tint);color:var(--blue)}
+  .topmini{font-family:var(--mono);font-size:12px;color:var(--ink2);white-space:nowrap}
+  .topmini b{color:var(--green);font-weight:700}
+  @media(max-width:720px){.topnav{display:none}.topmini{margin-left:auto}}
+
+  /* ---- hero ---- */
+  .hero{padding:56px 0 30px}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--blue);margin-bottom:16px;
+  }
+  h1{
+    font-family:var(--disp);font-weight:700;font-size:clamp(30px,5.4vw,50px);
+    line-height:1.02;letter-spacing:-.02em;max-width:15ch;margin-bottom:16px;
+  }
+  h1 em{font-style:normal;color:var(--blue)}
+  .lede{font-size:16.5px;color:var(--ink2);max-width:58ch}
+
+  /* ---- block mosaic (signature) ---- */
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);padding:26px;margin-top:30px;
+  }
+  .panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .panel-title{font-family:var(--disp);font-weight:600;font-size:19px;letter-spacing:-.01em}
+  .panel-sub{font-size:13.5px;color:var(--ink2)}
+  .mosaic-stat{font-family:var(--mono);font-size:13px;color:var(--ink2)}
+  .mosaic-stat b{font-size:26px;color:var(--green);font-weight:700}
+  .mosaic{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px}
+  .cell{
+    width:16px;height:16px;border-radius:3px;border:1.5px solid var(--line);
+    background:transparent;transition:background .25s,border-color .25s;
+  }
+  .cell.on{background:var(--green);border-color:var(--green)}
+
+  /* ---- calculator ---- */
+  .calc{margin-top:20px}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  @media(max-width:560px){.calc-grid{grid-template-columns:1fr}}
+  .field label{display:block;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin-bottom:7px}
+  .field input{
+    width:100%;font-family:var(--mono);font-size:19px;color:var(--ink);
+    background:var(--paper);border:1.5px solid var(--line);border-radius:9px;padding:11px 14px;
+  }
+  .field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-tint)}
+  .calc-out{
+    margin-top:18px;padding:16px 18px;border-radius:11px;background:var(--blue-tint);
+    border:1px solid var(--line);font-size:14.5px;line-height:1.6;
+  }
+  .calc-out .verdict{font-family:var(--disp);font-weight:600;font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .calc-out b{font-family:var(--mono);color:var(--blue)}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .dot.g{background:var(--green)}.dot.a{background:var(--amber)}.dot.r{background:#c0533a}
+
+  /* ---- section headers ---- */
+  .section{padding:46px 0 8px}
+  .sec-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .sec-eyebrow::after{content:"";height:1px;flex:1;background:var(--line)}
+  h2{font-family:var(--disp);font-weight:700;font-size:27px;letter-spacing:-.02em;margin-bottom:6px}
+  .sec-lede{font-size:15px;color:var(--ink2);max-width:62ch;margin-bottom:22px}
+
+  /* ---- method cards ---- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:var(--shadow)}
+  .mcard.wide{grid-column:1/-1}
+  .mcard h3{font-family:var(--disp);font-weight:600;font-size:17px;letter-spacing:-.01em;margin-bottom:4px;display:flex;align-items:baseline;gap:9px}
+  .mcard h3 .n{font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:700}
+  .mcard p{font-size:14px;color:var(--ink2);margin:9px 0}
+  .mcard ol,.mcard ul{margin:9px 0 0;padding-left:19px}
+  .mcard li{font-size:14px;color:var(--ink);margin-bottom:6px}
+  .mcard li::marker{color:var(--blue);font-family:var(--mono);font-size:12px}
+  .why{margin-top:12px;padding:11px 14px;background:var(--green-tint);border-radius:9px;font-size:13px;color:var(--ink)}
+  .why b{color:var(--green)}
+  .tblrow{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-size:13px;margin:6px 0;font-family:var(--mono)}
+  .tblrow .vs{color:var(--blue);font-weight:700;font-size:11px}
+  .chip{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:6px 9px;text-align:center}
+
+  /* day timeline */
+  .day{display:flex;flex-direction:column;gap:0;margin-top:10px}
+  .day-item{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--line-soft)}
+  .day-item:first-child{border-top:none}
+  .day-time{font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:700;padding-top:1px}
+  .day-txt{font-size:14px}
+  .day-txt b{font-weight:600}
+
+  /* ---- topic cards ---- */
+  .topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.topic-grid{grid-template-columns:1fr}}
+  .tcard{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .tcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .tcard h3{font-family:var(--disp);font-weight:600;font-size:16.5px;letter-spacing:-.01em;line-height:1.15}
+  .tcard .pages{font-family:var(--mono);font-size:11px;color:var(--ink2);margin-top:3px}
+  .tag{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;padding:3px 7px;border-radius:20px;white-space:nowrap;font-weight:700}
+  .tag.hoch{background:var(--amber-tint);color:var(--amber)}
+  .tag.mittel{background:var(--blue-tint);color:var(--blue)}
+  .tag.tief{background:#e9edeb;color:var(--ink2)}
+  .tcard-meta{display:flex;align-items:center;gap:10px;margin:12px 0 6px}
+  .tblocks{display:flex;gap:3px}
+  .tblocks .cell{width:13px;height:13px}
+  .tcount{font-family:var(--mono);font-size:11px;color:var(--ink2);margin-left:auto}
+  .tcount b{color:var(--green)}
+  .items{list-style:none;margin-top:6px}
+  .items li{border-top:1px solid var(--line-soft)}
+  .items label{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;cursor:pointer;font-size:13.5px}
+  .items input{margin-top:2px;width:16px;height:16px;accent-color:var(--green);flex:none;cursor:pointer}
+  .items input:checked + span{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--line)}
+  .items .pg{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink2);margin-top:1px}
+
+  /* ---- phases ---- */
+  .phases{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  @media(max-width:720px){.phases{grid-template-columns:1fr}}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .pcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+  .pcard.p1::before{background:var(--blue)}
+  .pcard.p2::before{background:var(--green)}
+  .pcard.p3::before{background:var(--amber)}
+  .pnum{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+  .pcard h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.01em;margin:4px 0 2px}
+  .pblocks{font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:700;margin-bottom:10px}
+  .pcard p{font-size:13.5px;color:var(--ink2)}
+  .pcard .goal{margin-top:12px;font-size:13px}
+  .pcard .goal b{color:var(--ink);font-weight:600}
+
+  /* ---- footer ---- */
+  .foot{margin:44px 0 60px}
+  .foot .panel{background:var(--ink);color:#dfe6e3;border:none}
+  .foot .panel-title{color:#fff}
+  .foot ul{list-style:none;margin-top:14px}
+  .foot li{padding:10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px;display:flex;gap:11px}
+  .foot li:first-child{border-top:none}
+  .foot li .mk{font-family:var(--mono);color:#7fd0a3;font-weight:700;flex:none}
+  .foot b{color:#fff}
+  .actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 15px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer}
+  .btn:hover{background:rgba(255,255,255,.1)}
+  .btn.reset{border-color:rgba(255,140,110,.4);color:#ffb4a0}
+
+  .persist-note{font-size:11.5px;color:var(--ink2);font-family:var(--mono);margin-top:14px;text-align:center}
+
+  @media print{
+    body{background:#fff}
+    .topbar,.calc,.actions,.persist-note,.topnav{display:none!important}
+    .panel,.mcard,.tcard,.pcard{box-shadow:none;break-inside:avoid}
+    .foot .panel{background:#fff;color:#000;border:1px solid #000}
+    .foot .panel-title{color:#000}.foot b{color:#000}.foot li .mk{color:#000}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">Matura&nbsp;<span>Biologie</span></div>
+    <nav class="topnav">
+      <a href="#lernen">So lernst du</a>
+      <a href="#blockplan">Blockplan</a>
+      <a href="#phasen">3 Phasen</a>
+    </nav>
+    <div class="topmini">Erstdurchgang <b id="mini">0 / 47</b> Blöcke</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Dein Lernsystem · 1 Block = 45 Minuten</div>
+    <h1>Der ganze Stoff, in <em>Blöcke</em> zerlegt.</h1>
+    <p class="lede">15 Themen aus 3.2, 4.1 und dem 5. Jahr. Kein Durchlesen, kein Auswendig­würgen — sondern verstehen, verdichten, blurten, wiederholen. Unten siehst du deinen Gesamtaufwand, wie du planst und wie du jedes Thema am effizientesten knackst.</p>
+
+    <!-- Mosaic -->
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Erstdurchgang — dein Blockraster</div>
+          <div class="panel-sub">Jedes Quadrat = 1 Block (45 min). Hak die Aufgaben unten ab und schau zu, wie es sich füllt.</div>
+        </div>
+        <div class="mosaic-stat"><b id="doneBlocks">0</b> / 47&nbsp;Blöcke · <span id="pct">0%</span></div>
+      </div>
+      <div class="mosaic" id="mosaic"></div>
+    </div>
+
+    <!-- Calculator -->
+    <div class="panel calc">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Reicht deine Zeit? — der Block-Rechner</div>
+          <div class="panel-sub">Gib ein, wie viele Wochen du noch hast und wie viele Blöcke pro Woche realistisch sind.</div>
+        </div>
+      </div>
+      <div class="calc-grid">
+        <div class="field">
+          <label for="wochen">Wochen bis zur Prüfung</label>
+          <input id="wochen" type="number" min="1" max="52" value="8" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="pw">Blöcke pro Woche</label>
+          <input id="pw" type="number" min="1" max="60" value="14" inputmode="numeric">
+        </div>
+      </div>
+      <div class="calc-out" id="calcOut"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SO LERNST DU ============ -->
+<section class="section" id="lernen">
+  <div class="wrap">
+    <div class="sec-eyebrow">01 — Methode</div>
+    <h2>So lernst du (effizient, nicht lang)</h2>
+    <p class="sec-lede">Lesen fühlt sich produktiv an, bringt aber am wenigsten. Alles hier baut auf einem Prinzip auf: Der stärkste Lerneffekt entsteht, wenn du Wissen aus dem Kopf abrufst — nicht, wenn du es wieder reinliest.</p>
+
+    <div class="cards">
+      <div class="mcard wide">
+        <h3><span class="n">Kern</span>Der 4-Schritt-Zyklus — pro Thema</h3>
+        <p>Jedes der 15 Themen läuft durch dieselben vier Schritte. Schritt 3 und 4 sind das, was wirklich zählt.</p>
+        <ol>
+          <li><b>Verstehen.</b> Buch- und Dossier-Seiten aktiv lesen. Verwandle jede Überschrift in eine Frage („Wie entsteht ein Aktionspotential?"). Ziel: kapieren, noch nicht auswendig.</li>
+          <li><b>Verdichten.</b> Ein Lernblatt pro Thema in <em>eigenen Worten</em> — Skizzen, Vergleichstabellen, Frage-Antwort-Karten. Abschreiben ist verboten: dann lernt die Hand, nicht der Kopf.</li>
+          <li><b>Blurten.</b> Blatt zu, alles aus dem Kopf aufs Papier. Die Lücken, die du findest, sind dein eigentlicher Lernstoff.</li>
+          <li><b>Wiederholen.</b> Nach Tag&nbsp;2, Tag&nbsp;7 und Tag&nbsp;21 erneut blurten — nie nochmal nur lesen.</li>
+        </ol>
+      </div>
+
+      <div class="mcard">
+        <h3><span class="n">★</span>Blurting — Schritt für Schritt</h3>
+        <p>Die wichtigste Technik. So machst du es richtig:</p>
+        <ol>
+          <li>Thema wählen (z.&nbsp;B. „Translation").</li>
+          <li>Buch &amp; Notizen zu. Leeres Blatt her.</li>
+          <li>Alles rausschreiben, was du weisst — Begriffe, Schritte, Pfeile, Skizzen. Kein schönes Layout, einfach raus damit.</li>
+          <li>Wenn der Kopf leer ist: Buch auf, mit <em>anderer Farbe</em> ergänzen und korrigieren.</li>
+          <li>Die farbigen Stellen = deine Schwachstellen → genau die blurtest du beim nächsten Mal zuerst.</li>
+        </ol>
+        <div class="why"><b>Warum:</b> Abrufen schlägt Wiederlesen deutlich. Fehler zu machen und sie zu korrigieren verankert Wissen stärker als jede saubere Zusammenfassung.</div>
+      </div>
+
+      <div class="mcard">
+        <h3><span class="n">✎</span>Notizen richtig machen</h3>
+        <p>Regel Nummer eins: umformen statt kopieren.</p>
+        <ul>
+          <li><b>Frage-Antwort-Format:</b> linke Spalte Fragen, rechte Antworten. Zum Lernen die Antworten abdecken → sofort ein Selbsttest.</li>
+          <li><b>Jeder Prozess = eine selbst gezeichnete Skizze:</b> Aktionspotential, Translation, Immunantwort, Hormonzyklus, PCR.</li>
+          <li><b>Ein Lernblatt pro Thema</b> als Anker — max. eine Seite.</li>
+        </ul>
+        <p style="margin-top:12px">Biologie steckt voller Gegensatzpaare — mach daraus Tabellen:</p>
+        <div class="tblrow"><div class="chip">Mitose</div><div class="vs">vs</div><div class="chip">Meiose</div></div>
+        <div class="tblrow"><div class="chip">hydrophil</div><div class="vs">vs</div><div class="chip">lipophil</div></div>
+        <div class="tblrow"><div class="chip">humoral</div><div class="vs">vs</div><div class="chip">zellulär</div></div>
+        <div class="tblrow"><div class="chip">Homologie</div><div class="vs">vs</div><div class="chip">Analogie</div></div>
+        <div class="tblrow"><div class="chip">aktiv immun.</div><div class="vs">vs</div><div class="chip">passiv immun.</div></div>
+      </div>
+
+      <div class="mcard">
+        <h3><span class="n">↻</span>Spaced Repetition</h3>
+        <p>Ohne Wiederholung ist nach wenigen Tagen das meiste weg (Vergessenskurve). Der Trick ist nicht mehr lernen, sondern im richtigen Abstand wiederholen.</p>
+        <div class="day">
+          <div class="day-item"><div class="day-time">Tag 0</div><div class="day-txt"><b>Abends</b> — 5 min das Tagesthema blurten.</div></div>
+          <div class="day-item"><div class="day-time">Tag 2</div><div class="day-txt">Kurz blurten, Lücken schliessen.</div></div>
+          <div class="day-item"><div class="day-time">Tag 7</div><div class="day-txt">Ganzes Thema blurten.</div></div>
+          <div class="day-item"><div class="day-time">Tag 21</div><div class="day-txt">Letzter Check — sitzt es?</div></div>
+        </div>
+        <div class="why"><b>Merke:</b> Wiederholen heisst immer <b>blurten</b>, nicht lesen.</div>
+      </div>
+
+      <div class="mcard">
+        <h3><span class="n">⇄</span>Mischen &amp; verknüpfen</h3>
+        <p><b>Interleaving:</b> nicht einen ganzen Tag nur Neuro. Misch die Themen — so lernt dein Kopf, sie auseinanderzuhalten (genau das braucht die Prüfung).</p>
+        <p><b>Verknüpfen</b> statt Inseln bauen. Die grossen Brücken in deinem Stoff:</p>
+        <ul>
+          <li>Enzyme ↔ Verdauung ↔ Stoffwechsel</li>
+          <li>Hormone ↔ Nervensystem ↔ Stressreaktion</li>
+          <li>Klassische Genetik ↔ Molekulargenetik ↔ Evolution</li>
+        </ul>
+        <p style="margin-top:10px"><b>Feynman:</b> erklär ein Thema laut, als sässe jemand vor dir. Wo du stockst, ist die Lücke.</p>
+      </div>
+
+      <div class="mcard wide">
+        <h3><span class="n">◷</span>Ein Lerntag als Vorlage (3 Blöcke)</h3>
+        <p>Pro Block 45 min konzentriert, dann 10 min Pause. Nach jedem 3.–4. Block eine längere Pause.</p>
+        <div class="day">
+          <div class="day-item"><div class="day-time">5 min</div><div class="day-txt"><b>Aufwärmen</b> — das Thema von gestern kurz blurten (Spaced Repetition nebenbei).</div></div>
+          <div class="day-item"><div class="day-time">Block 1</div><div class="day-txt"><b>Neues Thema</b> — Verstehen + Lernblatt anlegen (Schritt 1 &amp; 2).</div></div>
+          <div class="day-item"><div class="day-time">Block 2</div><div class="day-txt">Lernblatt fertig + <b>erstes Blurten</b> desselben Themas (Schritt 3).</div></div>
+          <div class="day-item"><div class="day-time">Block 3</div><div class="day-txt"><b>Interleaved</b> — ein älteres Thema blurten und Lücken schliessen (Schritt 4).</div></div>
+          <div class="day-item"><div class="day-time">Abends</div><div class="day-txt">5 min das heutige Thema kurz blurten, dann fertig.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCKPLAN ============ -->
+<section class="section" id="blockplan">
+  <div class="wrap">
+    <div class="sec-eyebrow">02 — Blockplan</div>
+    <h2>Der Blockplan — 15 Themen, ~47 Blöcke</h2>
+    <p class="sec-lede">Das ist ein <b>Erstdurchgang</b> (Verstehen + Verdichten + 1× Blurten). Die Blockzahl ist an Umfang und Schwierigkeit gewichtet — <span style="color:var(--amber);font-weight:600">Hoch</span> = viel &amp; prüfungszentral, hier gründlich sein. Hak die Teilaufgaben ab; jede Karte zeigt dir, wie voll ihre Blöcke sind.</p>
+    <div class="topic-grid" id="topics"></div>
+  </div>
+</section>
+
+<!-- ============ PHASEN ============ -->
+<section class="section" id="phasen">
+  <div class="wrap">
+    <div class="sec-eyebrow">03 — Fahrplan</div>
+    <h2>Die 3 Phasen bis zur Prüfung</h2>
+    <p class="sec-lede">Der Blockplan oben ist Phase 1. Danach kommt zweimal wiederholen und einmal ernst proben. Grobe Gesamtrechnung: rund <b>90 Blöcke</b> (~68 h) für eine wirklich sichere Vorbereitung — der Rechner ganz oben nimmt diesen Wert.</p>
+    <div class="phases">
+      <div class="pcard p1">
+        <div class="pnum">Phase 1 · ~47 Blöcke</div>
+        <h3>Erstdurchgang</h3>
+        <div class="pblocks">Grundlagen legen</div>
+        <p>Jedes Thema einmal durch den 4-Schritt-Zyklus. Neues verstehen, verdichten, einmal blurten.</p>
+        <div class="goal"><b>Ziel:</b> Jedes Thema hat ein Lernblatt, Karten &amp; wurde 1× geblurtet.</div>
+      </div>
+      <div class="pcard p2">
+        <div class="pnum">Phase 2 · ~28 Blöcke</div>
+        <h3>Aktivphase</h3>
+        <div class="pblocks">Wiederholen &amp; vertiefen</div>
+        <p>Blurt-Runden im Abstand, Vergleichstabellen bauen, gezielt Lücken schliessen, Themen interleaved mischen.</p>
+        <div class="goal"><b>Ziel:</b> Jedes Thema 2–3× ohne grosse Lücken abrufbar.</div>
+      </div>
+      <div class="pcard p3">
+        <div class="pnum">Phase 3 · ~15 Blöcke</div>
+        <h3>Prüfungsphase</h3>
+        <div class="pblocks">Ernst proben</div>
+        <p>Altfragen &amp; materialgebundene Aufgaben (z.&nbsp;B. Plazenta S.&nbsp;276) unter Zeit lösen, laut erklären, letzte Schwachstellen killen.</p>
+        <div class="goal"><b>Ziel:</b> Prüfungssituation fühlt sich vertraut an.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<section class="foot">
+  <div class="wrap">
+    <div class="panel">
+      <div class="panel-title">Nicht vergessen — gehört genauso zum Stoff</div>
+      <ul>
+        <li><span class="mk">TEAMS</span><span><b>Dossiers zuerst sammeln.</b> Membranpotential, See, Stoffwechsel Pflanzen u.&nbsp;a. liegen auf Teams und sind teils wichtiger als das Buch. Ohne sie fehlen dir ganze Themen.</span></li>
+        <li><span class="mk">PRAKT</span><span><b>Praktika 5.1</b> (auf Teams) sind prüfungsrelevant — Torsoskizze, Atmung u.&nbsp;a. Nimm sie in Phase 1 mit auf.</span></li>
+        <li><span class="mk">NOTIZ</span><span><b>Alle im Unterricht besprochenen Inhalte &amp; deine Notizen</b> zählen, auch wenn sie in keiner Tabelle stehen.</span></li>
+        <li><span class="mk">ÜBEN</span><span><b>Kreuzungsschemata &amp; materialgebundene Aufgaben früh üben</b> — die Vorgehensweise steckt in den Unterrichtsunterlagen, nicht im Buch.</span></li>
+      </ul>
+      <div class="actions">
+        <button class="btn" onclick="window.print()">Als PDF drucken</button>
+        <button class="btn reset" id="resetBtn">Fortschritt zurücksetzen</button>
+      </div>
+    </div>
+    <div class="persist-note" id="persistNote"></div>
+  </div>
+</section>
+
+<script>
+const TOPICS = [
+  { id:"gen", name:"Klassische Genetik", tag:"hoch", blocks:4, pages:"S. 88–95 · 129–135", items:[
+    {t:"Mitose",pg:"S. 88–89"},
+    {t:"Meiose (ohne Crossing-over)",pg:"S. 92–95"},
+    {t:"Mendel & Chromosomentheorie",pg:"S. 129–131"},
+    {t:"Stammbaumanalyse",pg:"S. 132–135"},
+    {t:"Kreuzungsschemata üben",pg:"Unterrichtsunterlagen"},
+    {t:"Vergleichstabelle Mitose ↔ Meiose",pg:"eigenes Blatt"},
+  ]},
+  { id:"fort", name:"Fortpflanzung", tag:"mittel", blocks:3.5, pages:"S. 270–285 · 462–484", items:[
+    {t:"Basiskonzepte Reproduktion",pg:"S. 151, 277"},
+    {t:"Geschlechtsorgane, Keimzellen, Befruchtung",pg:"S. 270–271"},
+    {t:"Hormonzyklus",pg:"S. 272–273, 484, 462, 71"},
+    {t:"Embryonalentwicklung + Plazenta",pg:"S. 274–276 + Unterlagen"},
+    {t:"Verhütung",pg:"S. 278–281"},
+    {t:"Thema kompakt",pg:"S. 285"},
+  ]},
+  { id:"oeko", name:"Ökologie", tag:"mittel", blocks:3.5, pages:"S. 324–381 · 418–419", items:[
+    {t:"Aufbau eines Ökosystems",pg:"S. 324–325"},
+    {t:"Abiotische Umweltfaktoren",pg:"S. 326–327, 330–331"},
+    {t:"Biotische Faktoren + je 1 Wechselbeziehung",pg:"S. 335, 336–343, 418–419"},
+    {t:"Ökosysteme + Stoffwechsel Pflanzen",pg:"S. 356–361 + Dossier"},
+    {t:"See im Jahresverlauf",pg:"S. 380–381"},
+    {t:"Ökologische Nische & Angepasstheit",pg:"S. 330–331"},
+  ]},
+  { id:"nerv", name:"Nervensystem", tag:"hoch", blocks:4.5, pages:"S. 428–445 · 489", items:[
+    {t:"Bau & Funktion Neuron (ohne Axontransport)",pg:"S. 428–429"},
+    {t:"Membran-, Ruhe- & Aktionspotential",pg:"Dossier Membranpotential"},
+    {t:"Erregungsleitung am Axon",pg:"S. 432–435"},
+    {t:"Synapsen + hemmend/erregend",pg:"S. 438–441"},
+    {t:"Nervengifte & Koffein",pg:"S. 442–445 + Clip"},
+    {t:"Autonomes Nervensystem",pg:"S. 489"},
+    {t:"Kniesehnenreflex (Reiz–Reaktion)",pg:"Dossier"},
+  ]},
+  { id:"horm", name:"Hormonsystem", tag:"mittel", blocks:2, pages:"S. 483–484 · 490–491", items:[
+    {t:"Stressreaktion",pg:"S. 490–491"},
+    {t:"Hypothalamus / Hypophyse",pg:"S. 484 Abb. 1 & 2"},
+    {t:"Hydrophile vs. lipophile Hormone",pg:"S. 483 Abb. 2"},
+    {t:"Endokrine Disruptoren",pg:"Unterlagen"},
+  ]},
+  { id:"auge", name:"Das Auge", tag:"tief", blocks:1.5, pages:"S. 452–456", items:[
+    {t:"Auge als Lichtsinnesorgan",pg:"S. 452–453"},
+    {t:"Farbwahrnehmung",pg:"S. 456"},
+  ]},
+  { id:"herz", name:"Herz-Kreislauf & Anatomie", tag:"mittel", blocks:3, pages:"S. 248–255", items:[
+    {t:"Lage der Organe / Torsoskizze",pg:"Praktikum"},
+    {t:"Das Herz",pg:"S. 248–249"},
+    {t:"Blutkreislauf — Struktur",pg:"S. 250–251"},
+    {t:"Das Blut: Zusammensetzung & Wundheilung",pg:"S. 252–253"},
+    {t:"Übersicht „Wissen kompakt“",pg:"S. 255"},
+  ]},
+  { id:"immun", name:"Immunologie", tag:"hoch", blocks:3.5, pages:"S. 256–265 · 82", items:[
+    {t:"Zellen des Immunsystems",pg:"S. 256"},
+    {t:"Unspezifische Immunabwehr",pg:"S. 257"},
+    {t:"Antigen & Antikörper",pg:"S. 259 Abb."},
+    {t:"Humorale & zelluläre Immunantwort",pg:"S. 260–261"},
+    {t:"Aktive vs. passive Immunisierung",pg:"S. 264–265"},
+    {t:"Blutgruppen AB0",pg:"S. 82"},
+  ]},
+  { id:"enz", name:"Enzyme, Verdauung & Biomoleküle", tag:"hoch", blocks:3.5, pages:"S. 45–49 · 195–207 · 244", items:[
+    {t:"Biomoleküle / Baustoffe der Zellen",pg:"S. 45–49"},
+    {t:"Darmzotten & Nährstoffaufnahme",pg:"S. 41, 244–245"},
+    {t:"Verdauungsorgane — Übersicht",pg:"S. 199"},
+    {t:"Enzyme als Biokatalysatoren",pg:"S. 195"},
+    {t:"Substrat- & Wirkungsspezifität",pg:"S. 196–197"},
+    {t:"Enzymaktivität & Abhängigkeiten",pg:"S. 202–205"},
+    {t:"Enzymhemmungen + Anwendungen",pg:"S. 206–207"},
+  ]},
+  { id:"atm", name:"Atmung", tag:"mittel", blocks:1.5, pages:"S. 242–243 + Dossier", items:[
+    {t:"Lunge & Atmung",pg:"S. 242–243"},
+    {t:"Dossier- & Praktikumsinhalte",pg:"Teams"},
+  ]},
+  { id:"zelle", name:"Zelle & Energie", tag:"mittel", blocks:2, pages:"S. 41–42 · 216–217", items:[
+    {t:"Zellbestandteile & Funktion",pg:"S. 42"},
+    {t:"Tierische Zellen & Gewebe",pg:"S. 41"},
+    {t:"Energieübertragung durch ATP",pg:"S. 216"},
+    {t:"Basiskonzept Stoff- & Energieumwandlung",pg:"S. 217"},
+  ]},
+  { id:"molgen", name:"Molekulargenetik", tag:"hoch", blocks:5, pages:"S. 98–128", items:[
+    {t:"Molekularer Aufbau der DNA",pg:"S. 98–100"},
+    {t:"Molekularer Aufbau der RNA",pg:"S. 118"},
+    {t:"DNA-Replikation (molekular)",pg:"S. 102"},
+    {t:"Meselson-Stahl-Experiment",pg:"S. 101"},
+    {t:"Genetischer Code & Informationsfluss",pg:"S. 119"},
+    {t:"Transkription",pg:"S. 120–121"},
+    {t:"Translation",pg:"S. 123–125"},
+    {t:"Basiskonzepte (Repro / Struktur / Info)",pg:"S. 112, 122, 128"},
+  ]},
+  { id:"tech", name:"Arbeitstechniken", tag:"mittel", blocks:2.5, pages:"S. 106–108 + Unterlagen", items:[
+    {t:"PCR",pg:"S. 106–107"},
+    {t:"Gelelektrophorese",pg:"S. 108"},
+    {t:"Genetischer Fingerabdruck",pg:"Unterlagen"},
+    {t:"Sanger-Sequenzierung",pg:"Unterlagen"},
+  ]},
+  { id:"mut", name:"Mutationen & Gentechnik", tag:"mittel", blocks:2.5, pages:"S. 137–138 · 170–175", items:[
+    {t:"Genmutationen",pg:"S. 137–138"},
+    {t:"Einführung in die Gentechnik",pg:"S. 170–171"},
+    {t:"Transgene Organismen & Restriktionsenzyme",pg:"S. 172–175"},
+    {t:"Soma- vs. Keimbahnzellen",pg:"Unterlagen"},
+  ]},
+  { id:"evo", name:"Evolution", tag:"hoch", blocks:4, pages:"S. 498–549", items:[
+    {t:"Biodiversität",pg:"S. 498–499"},
+    {t:"Homologie & Analogie (je 1 Bsp.)",pg:"S. 526–528"},
+    {t:"Vergleich von Aminosäuresequenzen",pg:"S. 534–535"},
+    {t:"DNA-Hybridisierung (Konzept)",pg:"S. 536"},
+    {t:"Genetische Variabilität",pg:"S. 541–542"},
+    {t:"Gendrift, Flaschenhals, Gründereffekt",pg:"S. 546–547"},
+    {t:"Natürliche Selektion",pg:"S. 548–549"},
+    {t:"Synthetische Evolutionstheorie",pg:"S. 523"},
+    {t:"Artbildung (Bsp.) + Verwandtschaft",pg:"S. 529 + Unterlagen"},
+  ]},
+];
+
+const TOTAL_BLOCKS = TOPICS.reduce((s,t)=>s+t.blocks,0); // 46.5
+const GRID_CELLS = Math.round(TOTAL_BLOCKS);              // 47
+const NEED_TOTAL = 90;                                    // full prep incl. revision + simulation
+const STORE_KEY = "matura-bio-progress-v1";
+
+let checked = new Set();
+
+/* ---------- persistence (best effort, safe fallback) ---------- */
+const hasStore = typeof window!=="undefined" && window.storage && typeof window.storage.get==="function";
+async function load(){
+  if(!hasStore) return;
+  try{ const r = await window.storage.get(STORE_KEY,false); if(r&&r.value) checked=new Set(JSON.parse(r.value)); }
+  catch(e){ /* key not set yet */ }
+}
+async function save(){
+  if(!hasStore) return;
+  try{ await window.storage.set(STORE_KEY, JSON.stringify([...checked]), false); }catch(e){}
+}
+
+/* ---------- render topic cards ---------- */
+function itemId(tid,i){ return tid+"#"+i; }
+function buildTopics(){
+  const host = document.getElementById("topics");
+  host.innerHTML = TOPICS.map(t=>{
+    const cells = Array.from({length:Math.ceil(t.blocks)},()=> '<div class="cell"></div>').join("");
+    const items = t.items.map((it,i)=>{
+      const id = itemId(t.id,i);
+      return `<li><label>
+        <input type="checkbox" data-tid="${t.id}" data-idx="${i}" ${checked.has(id)?"checked":""}>
+        <span>${it.t}<span class="pg">${it.pg}</span></span>
+      </label></li>`;
+    }).join("");
+    return `<article class="tcard" id="card-${t.id}">
+      <div class="tcard-top">
+        <div><h3>${t.name}</h3><div class="pages">${t.pages}</div></div>
+        <span class="tag ${t.tag}">${t.tag}</span>
+      </div>
+      <div class="tcard-meta">
+        <div class="tblocks" data-blocks="${t.id}">${cells}</div>
+        <div class="tcount"><b class="tc-done">0</b> / ${t.blocks} Blöcke</div>
+      </div>
+      <ul class="items">${items}</ul>
+    </article>`;
+  }).join("");
+
+  host.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.addEventListener("change",()=>{
+      const id = itemId(cb.dataset.tid, cb.dataset.idx);
+      if(cb.checked) checked.add(id); else checked.delete(id);
+      save(); refresh();
+    });
+  });
+}
+
+/* ---------- build mosaic ---------- */
+function buildMosaic(){
+  const m = document.getElementById("mosaic");
+  m.innerHTML = Array.from({length:GRID_CELLS},()=> '<div class="cell"></div>').join("");
+}
+
+/* ---------- refresh all live numbers ---------- */
+function topicDoneBlocks(t){
+  const done = t.items.reduce((s,_,i)=> s + (checked.has(itemId(t.id,i))?1:0), 0);
+  return { frac: done/t.items.length, blocks: (done/t.items.length)*t.blocks };
+}
+function refresh(){
+  let totalDone = 0;
+  TOPICS.forEach(t=>{
+    const d = topicDoneBlocks(t);
+    totalDone += d.blocks;
+    // per-topic cells
+    const holder = document.querySelector(`[data-blocks="${t.id}"]`);
+    if(holder){
+      const cells = holder.querySelectorAll(".cell");
+      const fill = d.frac * cells.length;
+      cells.forEach((c,i)=> c.classList.toggle("on", i < Math.round(fill)));
+    }
+    const card = document.getElementById("card-"+t.id);
+    if(card) card.querySelector(".tc-done").textContent = (Math.round(d.blocks*10)/10);
+  });
+
+  // mosaic
+  const onCount = Math.round(totalDone);
+  document.querySelectorAll("#mosaic .cell").forEach((c,i)=> c.classList.toggle("on", i<onCount));
+  document.getElementById("doneBlocks").textContent = Math.round(totalDone*10)/10;
+  document.getElementById("pct").textContent = Math.round((totalDone/TOTAL_BLOCKS)*100)+"%";
+  document.getElementById("mini").textContent = (Math.round(totalDone*10)/10)+" / "+GRID_CELLS;
+}
+
+/* ---------- calculator ---------- */
+function calc(){
+  const w = Math.max(1, parseInt(document.getElementById("wochen").value)||0);
+  const pw = Math.max(1, parseInt(document.getElementById("pw").value)||0);
+  const cap = w*pw;
+  const perDay5 = (NEED_TOTAL/w)/5;
+  const firstPassWeeks = Math.ceil(GRID_CELLS/pw);
+  let cls="g", verdict="Das reicht locker.";
+  if(cap < NEED_TOTAL){ cls="r"; verdict="Zu knapp — Tempo erhöhen oder priorisieren."; }
+  else if(cap < NEED_TOTAL*1.15){ cls="a"; verdict="Machbar, aber ohne Puffer."; }
+  const recPerWeek = Math.ceil(NEED_TOTAL/w);
+  document.getElementById("calcOut").innerHTML =
+    `<div class="verdict"><span class="dot ${cls}"></span>${verdict}</div>`+
+    `Kapazität: <b>${cap}</b> Blöcke (${w}&nbsp;Wochen × ${pw}). Sichere Vorbereitung braucht ca. <b>${NEED_TOTAL}</b> Blöcke.<br>`+
+    `Empfohlenes Tempo: <b>${recPerWeek}</b> Blöcke/Woche ≈ <b>${(Math.round(perDay5*10)/10)}</b> Blöcke/Tag (bei 5 Lerntagen).<br>`+
+    `Dein Erstdurchgang (47 Blöcke) ist bei diesem Tempo nach ca. <b>${firstPassWeeks}</b> Wochen fertig — danach bleiben ${Math.max(0,w-firstPassWeeks)} Wochen für Wiederholen &amp; Proben.`;
+}
+
+/* ---------- reset ---------- */
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  if(confirm("Wirklich den ganzen Fortschritt zurücksetzen?")){
+    checked = new Set(); save();
+    document.querySelectorAll('#topics input[type=checkbox]').forEach(cb=> cb.checked=false);
+    refresh();
+  }
+});
+
+/* ---------- init ---------- */
+document.getElementById("wochen").addEventListener("input",calc);
+document.getElementById("pw").addEventListener("input",calc);
+document.getElementById("persistNote").textContent = hasStore
+  ? "Dein Fortschritt wird automatisch gespeichert."
+  : "Hinweis: In diesem Fenster wird der Fortschritt nur bis zum Neuladen behalten — zum Festhalten drucke dir den Plan aus.";
+
+(async function(){
+  await load();
+  buildMosaic();
+  buildTopics();
+  refresh();
+  calc();
+})();
+</script>
+</body>
+</html>
