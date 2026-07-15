@@ -533,15 +533,22 @@ const STORE_KEY = "matura-bio-progress-v1";
 let checked = new Set();
 
 /* ---------- persistence (best effort, safe fallback) ---------- */
-const hasStore = typeof window!=="undefined" && window.storage && typeof window.storage.get==="function";
-async function load(){
+const hasStore = (function(){
+  try{
+    const k = "__matura_bio_test__";
+    window.localStorage.setItem(k,"1");
+    window.localStorage.removeItem(k);
+    return true;
+  }catch(e){ return false; }
+})();
+function load(){
   if(!hasStore) return;
-  try{ const r = await window.storage.get(STORE_KEY,false); if(r&&r.value) checked=new Set(JSON.parse(r.value)); }
+  try{ const raw = window.localStorage.getItem(STORE_KEY); if(raw) checked=new Set(JSON.parse(raw)); }
   catch(e){ /* key not set yet */ }
 }
-async function save(){
+function save(){
   if(!hasStore) return;
-  try{ await window.storage.set(STORE_KEY, JSON.stringify([...checked]), false); }catch(e){}
+  try{ window.localStorage.setItem(STORE_KEY, JSON.stringify([...checked])); }catch(e){}
 }
 
 /* ---------- render topic cards ---------- */
@@ -648,8 +655,8 @@ document.getElementById("persistNote").textContent = hasStore
   ? "Dein Fortschritt wird automatisch gespeichert."
   : "Hinweis: In diesem Fenster wird der Fortschritt nur bis zum Neuladen behalten — zum Festhalten drucke dir den Plan aus.";
 
-(async function(){
-  await load();
+(function(){
+  load();
   buildMosaic();
   buildTopics();
   refresh();
