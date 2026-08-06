@@ -93,24 +93,41 @@
   }
   .cell.on{background:var(--green);border-color:var(--green)}
 
-  /* ---- calculator ---- */
-  .calc{margin-top:20px}
-  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
-  @media(max-width:560px){.calc-grid{grid-template-columns:1fr}}
-  .field label{display:block;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin-bottom:7px}
-  .field input{
-    width:100%;font-family:var(--mono);font-size:19px;color:var(--ink);
-    background:var(--paper);border:1.5px solid var(--line);border-radius:9px;padding:11px 14px;
+  /* ---- Lernstand & Prognose ---- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  @media(max-width:720px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+  .stat .k{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+  .stat .v{font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:-.02em;margin-top:5px;line-height:1.1}
+  .stat .u{font-family:var(--mono);font-size:11px;color:var(--ink2);margin-top:3px}
+  .stat.s-done .v{color:var(--green)}
+  .stat.s-rest .v{color:var(--blue)}
+  .stat.s-rep  .v{color:var(--amber)}
+  .stat.s-all  .v{color:var(--ink)}
+
+  .track{position:relative;height:10px;border-radius:6px;background:var(--paper);border:1px solid var(--line);margin-top:22px;overflow:hidden}
+  .track-fill{height:100%;width:0;background:var(--green);transition:width .3s}
+  .track-tick{position:absolute;top:0;bottom:0;width:2px;background:var(--blue);opacity:.6}
+  .track-legend{position:relative;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--ink2);margin-top:6px}
+  .track-legend .mid{position:absolute;transform:translateX(-50%);white-space:nowrap;color:var(--blue)}
+  @media(max-width:620px){.track-legend .mid{position:static;transform:none}}
+
+  .pace{
+    margin-top:20px;padding:16px 18px;border-radius:11px;background:var(--blue-tint);
+    border:1px solid var(--line);font-size:14.5px;line-height:1.75;
   }
-  .field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-tint)}
-  .calc-out{
-    margin-top:18px;padding:16px 18px;border-radius:11px;background:var(--blue-tint);
-    border:1px solid var(--line);font-size:14.5px;line-height:1.6;
+  .pace-in{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+  .pace-in label{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+  .pace-in input{
+    width:70px;font-family:var(--mono);font-size:17px;color:var(--ink);text-align:center;
+    background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;
   }
-  .calc-out .verdict{font-family:var(--disp);font-weight:600;font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
-  .calc-out b{font-family:var(--mono);color:var(--blue)}
-  .dot{width:10px;height:10px;border-radius:50%;flex:none}
-  .dot.g{background:var(--green)}.dot.a{background:var(--amber)}.dot.r{background:#c0533a}
+  .pace-in input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,110,140,.15)}
+  .pace-in .hint{font-family:var(--mono);font-size:11.5px;color:var(--ink2)}
+  .pace b{font-family:var(--mono);color:var(--blue)}
+  .pace .verdict{font-family:var(--disp);font-weight:600;font-size:16px;margin-bottom:4px;display:flex;align-items:flex-start;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:7px}
+  .dot.g{background:var(--green)}.dot.a{background:var(--amber)}.dot.b{background:var(--blue)}
 
   /* ---- section headers ---- */
   .section{padding:46px 0 8px}
@@ -143,6 +160,8 @@
   .day-time{font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:700;padding-top:1px}
   .day-txt{font-size:14px}
   .day-txt b{font-weight:600}
+  .day-item.pause .day-time{color:var(--amber)}
+  .day-item.pause .day-txt{color:var(--ink2)}
 
   /* ---- topic cards ---- */
   .topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -156,9 +175,9 @@
   .tag.mittel{background:var(--blue-tint);color:var(--blue)}
   .tag.tief{background:#e9edeb;color:var(--ink2)}
   .tcard-meta{display:flex;align-items:center;gap:10px;margin:12px 0 6px}
-  .tblocks{display:flex;gap:3px}
+  .tblocks{display:flex;gap:3px;flex-wrap:wrap}
   .tblocks .cell{width:13px;height:13px}
-  .tcount{font-family:var(--mono);font-size:11px;color:var(--ink2);margin-left:auto}
+  .tcount{font-family:var(--mono);font-size:11px;color:var(--ink2);margin-left:auto;white-space:nowrap}
   .tcount b{color:var(--green)}
   .items{list-style:none;margin-top:6px}
   .items li{border-top:1px solid var(--line-soft)}
@@ -166,6 +185,56 @@
   .items input{margin-top:2px;width:16px;height:16px;accent-color:var(--green);flex:none;cursor:pointer}
   .items input:checked + span{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--line)}
   .items .pg{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink2);margin-top:1px}
+
+  /* ---- Spickzettel (topic summary) ---- */
+  .sum{margin-top:auto;padding-top:14px}
+  .sum>summary{
+    list-style:none;cursor:pointer;user-select:none;
+    display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;
+    background:var(--blue-tint);border:1px solid rgba(31,110,140,.18);
+    font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);font-weight:700;
+  }
+  .sum>summary::-webkit-details-marker{display:none}
+  .sum>summary::before{
+    content:"+";font-size:13px;line-height:1;width:15px;height:15px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(31,110,140,.35);border-radius:4px;background:var(--card);
+  }
+  .sum[open]>summary::before{content:"–"}
+  .sum>summary:hover{background:#d6e6eb}
+  .sum-body{padding:4px 2px 0}
+  .sum-core{
+    font-size:13.5px;line-height:1.6;margin-top:14px;padding:12px 14px;
+    background:var(--green-tint);border-radius:9px;border-left:3px solid var(--green);
+  }
+  .sum-lbl{
+    font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;
+    color:var(--ink2);margin:18px 0 8px;display:flex;align-items:center;gap:9px;
+  }
+  .sum-lbl::after{content:"";height:1px;flex:1;background:var(--line-soft)}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .flow .fstep{
+    font-family:var(--mono);font-size:11px;line-height:1.35;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:5px 8px;
+  }
+  .flow .fstep:first-child{border-color:rgba(31,110,140,.4);background:var(--blue-tint);color:var(--blue)}
+  .flow .fstep:last-child{border-color:rgba(60,142,96,.4);background:var(--green-tint)}
+  .flow .farr{color:var(--blue);font-size:12px;font-weight:700;font-family:var(--mono)}
+  .terms{display:flex;flex-wrap:wrap;gap:5px}
+  .terms .term{
+    font-family:var(--mono);font-size:11px;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:4px 10px;
+  }
+  .concepts{list-style:none}
+  .concepts li{
+    display:grid;grid-template-columns:9px 1fr;gap:10px;align-items:start;
+    font-size:13px;line-height:1.55;padding:9px 0;border-top:1px solid var(--line-soft);
+  }
+  .concepts li:first-child{border-top:none;padding-top:2px}
+  .concepts li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--blue);margin-top:6px}
+  .concepts li b{font-weight:600}
+  .sum .tblrow{font-size:11.5px;margin:5px 0}
+  .sum .chip{padding:5px 8px}
 
   /* ---- phases ---- */
   .phases{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
@@ -200,8 +269,10 @@
 
   @media print{
     body{background:#fff}
-    .topbar,.calc,.actions,.persist-note,.topnav{display:none!important}
+    .topbar,.actions,.persist-note,.topnav,.pace{display:none!important}
     .panel,.mcard,.tcard,.pcard{box-shadow:none;break-inside:avoid}
+    .sum>summary{display:none!important}
+    .sum-body{padding-top:0}
     .foot .panel{background:#fff;color:#000;border:1px solid #000}
     .foot .panel-title{color:#000}.foot b{color:#000}.foot li .mk{color:#000}
   }
@@ -217,47 +288,78 @@
       <a href="#blockplan">Blockplan</a>
       <a href="#phasen">3 Phasen</a>
     </nav>
-    <div class="topmini">Erstdurchgang <b id="mini">0 / 47</b> Blöcke</div>
+    <div class="topmini">Erstdurchgang <b id="mini">0 / 83</b> Blöcke</div>
   </div>
 </div>
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">Dein Lernsystem · 1 Block = 45 Minuten</div>
+    <div class="eyebrow">Dein Lernsystem · 1 Block = 25 Minuten</div>
     <h1>Der ganze Stoff, in <em>Blöcke</em> zerlegt.</h1>
-    <p class="lede">15 Themen aus 3.2, 4.1 und dem 5. Jahr. Kein Durchlesen, kein Auswendig­würgen — sondern verstehen, verdichten, blurten, wiederholen. Unten siehst du deinen Gesamtaufwand, wie du planst und wie du jedes Thema am effizientesten knackst.</p>
+    <p class="lede">15 Themen aus 3.2, 4.1 und dem 5. Jahr. Kein Durchlesen, kein Auswendig­würgen — sondern verstehen, verdichten, blurten, wiederholen. Jedes Thema hat einen Spickzettel mit den wichtigsten Begriffen und Grundkonzepten. Hak ab, was sitzt — der Rest rechnet sich von selbst.</p>
 
     <!-- Mosaic -->
     <div class="panel">
       <div class="panel-head">
         <div>
           <div class="panel-title">Erstdurchgang — dein Blockraster</div>
-          <div class="panel-sub">Jedes Quadrat = 1 Block (45 min). Hak die Aufgaben unten ab und schau zu, wie es sich füllt.</div>
+          <div class="panel-sub">Jedes Quadrat = 1 Block (25 min). Hak die Aufgaben unten ab und schau zu, wie es sich füllt.</div>
         </div>
-        <div class="mosaic-stat"><b id="doneBlocks">0</b> / 47&nbsp;Blöcke · <span id="pct">0%</span></div>
+        <div class="mosaic-stat"><b id="doneBlocks">0</b> / 83&nbsp;Blöcke · <span id="pct">0%</span></div>
       </div>
       <div class="mosaic" id="mosaic"></div>
     </div>
 
-    <!-- Calculator -->
-    <div class="panel calc">
+    <!-- Lernstand & Prognose -->
+    <div class="panel">
       <div class="panel-head">
         <div>
-          <div class="panel-title">Reicht deine Zeit? — der Block-Rechner</div>
-          <div class="panel-sub">Gib ein, wie viele Wochen du noch hast und wie viele Blöcke pro Woche realistisch sind.</div>
+          <div class="panel-title">Lernstand &amp; Prognose</div>
+          <div class="panel-sub">Rechnet aus deinen abgehakten Themen, wie lange du noch brauchst — einmal durch und danach nochmals wiederholen.</div>
         </div>
       </div>
-      <div class="calc-grid">
-        <div class="field">
-          <label for="wochen">Wochen bis zur Prüfung</label>
-          <input id="wochen" type="number" min="1" max="52" value="8" inputmode="numeric">
+
+      <div class="stats">
+        <div class="stat s-done">
+          <div class="k">Bereits gelernt</div>
+          <div class="v" id="stDone">0</div>
+          <div class="u" id="stDoneH">0 h · 0%</div>
         </div>
-        <div class="field">
-          <label for="pw">Blöcke pro Woche</label>
-          <input id="pw" type="number" min="1" max="60" value="14" inputmode="numeric">
+        <div class="stat s-rest">
+          <div class="k">Rest Erstdurchgang</div>
+          <div class="v" id="stRest">83</div>
+          <div class="u" id="stRestH">34.6 h</div>
+        </div>
+        <div class="stat s-rep">
+          <div class="k">Danach wiederholen</div>
+          <div class="v" id="stRep">77</div>
+          <div class="u" id="stRepH">32.1 h</div>
+        </div>
+        <div class="stat s-all">
+          <div class="k">Noch offen gesamt</div>
+          <div class="v" id="stAll">160</div>
+          <div class="u" id="stAllH">66.7 h</div>
         </div>
       </div>
-      <div class="calc-out" id="calcOut"></div>
+
+      <div class="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="track-tick" id="trackTick"></div>
+      </div>
+      <div class="track-legend">
+        <span>0</span>
+        <span class="mid" id="trackMid">↑ Erstdurchgang fertig (83)</span>
+        <span>160 Blöcke</span>
+      </div>
+
+      <div class="pace">
+        <div class="pace-in">
+          <label for="perDay">Blöcke pro Lerntag</label>
+          <input id="perDay" type="number" min="1" max="24" value="6" inputmode="numeric">
+          <span class="hint" id="perDayH">= 2.5 h pro Tag</span>
+        </div>
+        <div id="paceOut"></div>
+      </div>
     </div>
   </div>
 </header>
@@ -275,7 +377,7 @@
         <p>Jedes der 15 Themen läuft durch dieselben vier Schritte. Schritt 3 und 4 sind das, was wirklich zählt.</p>
         <ol>
           <li><b>Verstehen.</b> Buch- und Dossier-Seiten aktiv lesen. Verwandle jede Überschrift in eine Frage („Wie entsteht ein Aktionspotential?"). Ziel: kapieren, noch nicht auswendig.</li>
-          <li><b>Verdichten.</b> Ein Lernblatt pro Thema in <em>eigenen Worten</em> — Skizzen, Vergleichstabellen, Frage-Antwort-Karten. Abschreiben ist verboten: dann lernt die Hand, nicht der Kopf.</li>
+          <li><b>Verdichten.</b> Ein Lernblatt pro Thema in <em>eigenen Worten</em> — Skizzen, Vergleichstabellen, Frage-Antwort-Karten. Abschreiben ist verboten: dann lernt die Hand, nicht der Kopf. Der Spickzettel auf jeder Themenkarte sagt dir, was drauf gehört.</li>
           <li><b>Blurten.</b> Blatt zu, alles aus dem Kopf aufs Papier. Die Lücken, die du findest, sind dein eigentlicher Lernstoff.</li>
           <li><b>Wiederholen.</b> Nach Tag&nbsp;2, Tag&nbsp;7 und Tag&nbsp;21 erneut blurten — nie nochmal nur lesen.</li>
         </ol>
@@ -335,13 +437,17 @@
       </div>
 
       <div class="mcard wide">
-        <h3><span class="n">◷</span>Ein Lerntag als Vorlage (3 Blöcke)</h3>
-        <p>Pro Block 45 min konzentriert, dann 10 min Pause. Nach jedem 3.–4. Block eine längere Pause.</p>
+        <h3><span class="n">◷</span>Ein Lerntag als Vorlage (6 Blöcke · ~2.5 h)</h3>
+        <p>Pro Block 25 min konzentriert, dann 5 min Pause. Nach 4 Blöcken eine längere Pause von 20–30 min. Handy in einen anderen Raum — 25 min hältst du das aus.</p>
         <div class="day">
           <div class="day-item"><div class="day-time">5 min</div><div class="day-txt"><b>Aufwärmen</b> — das Thema von gestern kurz blurten (Spaced Repetition nebenbei).</div></div>
-          <div class="day-item"><div class="day-time">Block 1</div><div class="day-txt"><b>Neues Thema</b> — Verstehen + Lernblatt anlegen (Schritt 1 &amp; 2).</div></div>
-          <div class="day-item"><div class="day-time">Block 2</div><div class="day-txt">Lernblatt fertig + <b>erstes Blurten</b> desselben Themas (Schritt 3).</div></div>
-          <div class="day-item"><div class="day-time">Block 3</div><div class="day-txt"><b>Interleaved</b> — ein älteres Thema blurten und Lücken schliessen (Schritt 4).</div></div>
+          <div class="day-item"><div class="day-time">Block 1</div><div class="day-txt"><b>Neues Thema verstehen</b> — Seiten aktiv lesen, Überschriften in Fragen verwandeln (Schritt 1).</div></div>
+          <div class="day-item"><div class="day-time">Block 2</div><div class="day-txt"><b>Verstehen fertig</b> — Spickzettel der Themenkarte gegenlesen: kennst du jeden Begriff?</div></div>
+          <div class="day-item"><div class="day-time">Block 3</div><div class="day-txt"><b>Lernblatt anlegen</b> — in eigenen Worten, mit Skizze (Schritt 2).</div></div>
+          <div class="day-item pause"><div class="day-time">20 min</div><div class="day-txt">Lange Pause. Raus, Wasser, Bewegung — nicht scrollen.</div></div>
+          <div class="day-item"><div class="day-time">Block 4</div><div class="day-txt"><b>Lernblatt fertig</b> — Vergleichstabellen und Frage-Antwort-Karten ergänzen.</div></div>
+          <div class="day-item"><div class="day-time">Block 5</div><div class="day-txt"><b>Erstes Blurten</b> desselben Themas — Blatt zu, alles raus (Schritt 3).</div></div>
+          <div class="day-item"><div class="day-time">Block 6</div><div class="day-txt"><b>Interleaved</b> — ein älteres Thema blurten und Lücken schliessen (Schritt 4).</div></div>
           <div class="day-item"><div class="day-time">Abends</div><div class="day-txt">5 min das heutige Thema kurz blurten, dann fertig.</div></div>
         </div>
       </div>
@@ -353,8 +459,8 @@
 <section class="section" id="blockplan">
   <div class="wrap">
     <div class="sec-eyebrow">02 — Blockplan</div>
-    <h2>Der Blockplan — 15 Themen, ~47 Blöcke</h2>
-    <p class="sec-lede">Das ist ein <b>Erstdurchgang</b> (Verstehen + Verdichten + 1× Blurten). Die Blockzahl ist an Umfang und Schwierigkeit gewichtet — <span style="color:var(--amber);font-weight:600">Hoch</span> = viel &amp; prüfungszentral, hier gründlich sein. Hak die Teilaufgaben ab; jede Karte zeigt dir, wie voll ihre Blöcke sind.</p>
+    <h2>Der Blockplan — 15 Themen, 83 Blöcke</h2>
+    <p class="sec-lede">Das ist ein <b>Erstdurchgang</b> (Verstehen + Verdichten + 1× Blurten), 1 Block = 25 Minuten. Die Blockzahl ist an Umfang und Schwierigkeit gewichtet — <span style="color:var(--amber);font-weight:600">Hoch</span> = viel &amp; prüfungszentral, hier gründlich sein. Hak die Teilaufgaben ab; jede Karte zeigt dir, wie voll ihre Blöcke sind. Der <b>Spickzettel</b> unten auf jeder Karte fasst Begriffe und Grundkonzepte zusammen — ideal zum Gegenlesen nach dem Blurten.</p>
     <div class="topic-grid" id="topics"></div>
   </div>
 </section>
@@ -364,24 +470,24 @@
   <div class="wrap">
     <div class="sec-eyebrow">03 — Fahrplan</div>
     <h2>Die 3 Phasen bis zur Prüfung</h2>
-    <p class="sec-lede">Der Blockplan oben ist Phase 1. Danach kommt zweimal wiederholen und einmal ernst proben. Grobe Gesamtrechnung: rund <b>90 Blöcke</b> (~68 h) für eine wirklich sichere Vorbereitung — der Rechner ganz oben nimmt diesen Wert.</p>
+    <p class="sec-lede">Der Blockplan oben ist Phase 1. Danach kommt zweimal wiederholen und einmal ernst proben. Grobe Gesamtrechnung: rund <b>160 Blöcke</b> (~67 h) für eine wirklich sichere Vorbereitung — die Prognose ganz oben nimmt diesen Wert.</p>
     <div class="phases">
       <div class="pcard p1">
-        <div class="pnum">Phase 1 · ~47 Blöcke</div>
+        <div class="pnum">Phase 1 · 83 Blöcke</div>
         <h3>Erstdurchgang</h3>
         <div class="pblocks">Grundlagen legen</div>
         <p>Jedes Thema einmal durch den 4-Schritt-Zyklus. Neues verstehen, verdichten, einmal blurten.</p>
         <div class="goal"><b>Ziel:</b> Jedes Thema hat ein Lernblatt, Karten &amp; wurde 1× geblurtet.</div>
       </div>
       <div class="pcard p2">
-        <div class="pnum">Phase 2 · ~28 Blöcke</div>
+        <div class="pnum">Phase 2 · 50 Blöcke</div>
         <h3>Aktivphase</h3>
         <div class="pblocks">Wiederholen &amp; vertiefen</div>
         <p>Blurt-Runden im Abstand, Vergleichstabellen bauen, gezielt Lücken schliessen, Themen interleaved mischen.</p>
         <div class="goal"><b>Ziel:</b> Jedes Thema 2–3× ohne grosse Lücken abrufbar.</div>
       </div>
       <div class="pcard p3">
-        <div class="pnum">Phase 3 · ~15 Blöcke</div>
+        <div class="pnum">Phase 3 · 27 Blöcke</div>
         <h3>Prüfungsphase</h3>
         <div class="pblocks">Ernst proben</div>
         <p>Altfragen &amp; materialgebundene Aufgaben (z.&nbsp;B. Plazenta S.&nbsp;276) unter Zeit lösen, laut erklären, letzte Schwachstellen killen.</p>
@@ -404,6 +510,7 @@
       </ul>
       <div class="actions">
         <button class="btn" onclick="window.print()">Als PDF drucken</button>
+        <button class="btn" id="expandBtn">Alle Spickzettel öffnen</button>
         <button class="btn reset" id="resetBtn">Fortschritt zurücksetzen</button>
       </div>
     </div>
@@ -413,31 +520,67 @@
 
 <script>
 const TOPICS = [
-  { id:"gen", name:"Klassische Genetik", tag:"hoch", blocks:4, pages:"S. 88–95 · 129–135", items:[
+  { id:"gen", name:"Klassische Genetik", tag:"hoch", blocks:7, pages:"S. 88–95 · 129–135", items:[
     {t:"Mitose",pg:"S. 88–89"},
     {t:"Meiose (ohne Crossing-over)",pg:"S. 92–95"},
     {t:"Mendel & Chromosomentheorie",pg:"S. 129–131"},
     {t:"Stammbaumanalyse",pg:"S. 132–135"},
     {t:"Kreuzungsschemata üben",pg:"Unterrichtsunterlagen"},
     {t:"Vergleichstabelle Mitose ↔ Meiose",pg:"eigenes Blatt"},
-  ]},
-  { id:"fort", name:"Fortpflanzung", tag:"mittel", blocks:3.5, pages:"S. 270–285 · 462–484", items:[
+  ], sum:{
+    core:"Wie Chromosomen bei der Zellteilung verteilt werden, entscheidet darüber, wie Merkmale vererbt werden. Alles andere folgt daraus.",
+    flow:["Chromosom verdoppelt","Meiose I: homologe Paare trennen","Meiose II: Chromatiden trennen","4 haploide Keimzellen"],
+    terms:["Chromosom","Chromatid","homologe Chromosomen","diploid (2n)","haploid (n)","Gen","Allel","Genotyp","Phänotyp","dominant","rezessiv","homozygot","heterozygot","Rekombination","Stammbaum"],
+    concepts:[
+      {h:"Mitose = Kopie",d:"1 Zelle → 2 genetisch identische Tochterzellen (2n → 2n). Für Wachstum und Ersatz. Ablauf: Pro-, Meta-, Ana-, Telophase."},
+      {h:"Meiose = Mischung",d:"Zwei Teilungen, 1 Zelle → 4 haploide Keimzellen (2n → n). Nur Meiose I trennt die homologen Paare — daher halbiert sich der Satz genau dort."},
+      {h:"Mendel in einem Satz",d:"1. Uniformität, 2. Spaltung (3:1 im Phänotyp, 1:2:1 im Genotyp), 3. Unabhängigkeit — Letztere gilt nur für Gene auf verschiedenen Chromosomen."},
+      {h:"Stammbaum lesen",d:"Zwei Fragen in dieser Reihenfolge: dominant oder rezessiv (überspringt das Merkmal Generationen?), dann autosomal oder X-chromosomal (sind fast nur Männer betroffen?)."},
+      {h:"Kreuzungsschema",d:"Immer gleich: Genotypen der Eltern aufschreiben → mögliche Keimzellen → Kombinationsquadrat → Verhältnis in Genotyp und Phänotyp getrennt angeben."},
+    ],
+    pairs:[["Mitose","Meiose"],["Genotyp","Phänotyp"],["homozygot","heterozygot"]],
+  }},
+  { id:"fort", name:"Fortpflanzung", tag:"mittel", blocks:6, pages:"S. 270–285 · 462–484", items:[
     {t:"Basiskonzepte Reproduktion",pg:"S. 151, 277"},
     {t:"Geschlechtsorgane, Keimzellen, Befruchtung",pg:"S. 270–271"},
     {t:"Hormonzyklus",pg:"S. 272–273, 484, 462, 71"},
     {t:"Embryonalentwicklung + Plazenta",pg:"S. 274–276 + Unterlagen"},
     {t:"Verhütung",pg:"S. 278–281"},
     {t:"Thema kompakt",pg:"S. 285"},
-  ]},
-  { id:"oeko", name:"Ökologie", tag:"mittel", blocks:3.5, pages:"S. 324–381 · 418–419", items:[
+  ], sum:{
+    core:"Der Zyklus ist ein hormoneller Regelkreis mit negativer Rückkopplung. Wer die Reihenfolge der Hormone kann, kann auch Verhütung und Störungen erklären.",
+    flow:["FSH","Follikel reift","Östrogen ↑","LH-Peak","Eisprung (ca. Tag 14)","Gelbkörper","Progesteron ↑","Schleimhaut bereit"],
+    terms:["Spermatogenese","Oogenese","Follikel","Ovulation","FSH","LH","Östrogen","Progesteron","Gelbkörper","Nidation","Plazenta","negative Rückkopplung","Hypophyse"],
+    concepts:[
+      {h:"Die Hierarchie",d:"Hypothalamus → Hypophyse (FSH/LH) → Eierstock (Östrogen/Progesteron) → Gebärmutter. Die Endhormone melden nach oben zurück und drosseln — das ist die negative Rückkopplung."},
+      {h:"Zwei Zyklushälften",d:"Follikelphase: Östrogen baut die Schleimhaut auf. Lutealphase: Progesteron aus dem Gelbkörper erhält sie. Keine Befruchtung → Gelbkörper zerfällt → Progesteron fällt → Menstruation."},
+      {h:"Plazenta",d:"Riesige Austauschfläche, aber die Blutkreisläufe vermischen sich nie — Austausch nur per Diffusion. Genau deshalb passieren auch Alkohol, Nikotin und manche Viren die Schranke."},
+      {h:"Verhütung nach Angriffspunkt",d:"Ovulation verhindern (Pille — hält Östrogen/Progesteron hoch, also bleibt der LH-Peak aus), Transport blockieren (Kondom, Diaphragma) oder Nidation verhindern (Spirale)."},
+      {h:"Spermatogenese ≠ Oogenese",d:"Aus einer Urzelle entstehen 4 Spermien (ab Pubertät, lebenslang) oder 1 Eizelle + 3 Polkörperchen (Anlage schon vor der Geburt) — die Eizelle bekommt das ganze Zellmaterial."},
+    ],
+    pairs:[["Follikelphase","Lutealphase"],["FSH","LH"],["Spermatogenese","Oogenese"]],
+  }},
+  { id:"oeko", name:"Ökologie", tag:"mittel", blocks:6, pages:"S. 324–381 · 418–419", items:[
     {t:"Aufbau eines Ökosystems",pg:"S. 324–325"},
     {t:"Abiotische Umweltfaktoren",pg:"S. 326–327, 330–331"},
     {t:"Biotische Faktoren + je 1 Wechselbeziehung",pg:"S. 335, 336–343, 418–419"},
     {t:"Ökosysteme + Stoffwechsel Pflanzen",pg:"S. 356–361 + Dossier"},
     {t:"See im Jahresverlauf",pg:"S. 380–381"},
     {t:"Ökologische Nische & Angepasstheit",pg:"S. 330–331"},
-  ]},
-  { id:"nerv", name:"Nervensystem", tag:"hoch", blocks:4.5, pages:"S. 428–445 · 489", items:[
+  ], sum:{
+    core:"Ein Ökosystem ist ein Netz aus Lebewesen und Umweltfaktoren: Energie fliesst einmal hindurch, Stoffe laufen im Kreis.",
+    flow:["Sonne","Produzenten","Konsumenten 1. Ordnung","Konsumenten 2. Ordnung","Destruenten","Mineralstoffe zurück"],
+    terms:["Biotop","Biozönose","abiotisch","biotisch","Produzent","Konsument","Destruent","Trophiestufe","Nahrungsnetz","Toleranzbereich","Optimum","ökologische Nische","Konkurrenz","Symbiose","Parasitismus","Eutrophierung","Sprungschicht"],
+    concepts:[
+      {h:"Der Merksatz",d:"Energie fliesst, Stoffe kreisen. Pro Trophiestufe gehen rund 90 % als Wärme verloren — daher die Pyramidenform und selten mehr als 4–5 Stufen."},
+      {h:"Toleranzkurve",d:"Für jeden abiotischen Faktor gilt: Minimum – Optimum – Maximum. Eng tolerant = Spezialist, breit tolerant = Generalist."},
+      {h:"Nische = Beruf, nicht Adresse",d:"Die ökologische Nische ist die Summe aller Ansprüche und Funktionen einer Art. Zwei Arten mit identischer Nische können nicht dauerhaft koexistieren (Konkurrenzausschluss)."},
+      {h:"Wechselbeziehungen",d:"Symbiose (+/+), Parasitismus (+/–), Konkurrenz (–/–), Räuber-Beute (+/–) mit zeitversetzter Schwingung: die Räuberkurve folgt der Beutekurve immer nach."},
+      {h:"See im Jahresverlauf",d:"Sommerstagnation und Winterstagnation mit Sprungschicht, dazwischen Frühjahrs- und Herbstvollzirkulation bei 4 °C. Die Zirkulation bringt Sauerstoff nach unten und Nährstoffe nach oben."},
+    ],
+    pairs:[["Biotop","Biozönose"],["abiotisch","biotisch"],["Energiefluss","Stoffkreislauf"]],
+  }},
+  { id:"nerv", name:"Nervensystem", tag:"hoch", blocks:8, pages:"S. 428–445 · 489", items:[
     {t:"Bau & Funktion Neuron (ohne Axontransport)",pg:"S. 428–429"},
     {t:"Membran-, Ruhe- & Aktionspotential",pg:"Dossier Membranpotential"},
     {t:"Erregungsleitung am Axon",pg:"S. 432–435"},
@@ -445,33 +588,96 @@ const TOPICS = [
     {t:"Nervengifte & Koffein",pg:"S. 442–445 + Clip"},
     {t:"Autonomes Nervensystem",pg:"S. 489"},
     {t:"Kniesehnenreflex (Reiz–Reaktion)",pg:"Dossier"},
-  ]},
-  { id:"horm", name:"Hormonsystem", tag:"mittel", blocks:2, pages:"S. 483–484 · 490–491", items:[
+  ], sum:{
+    core:"Das Neuron rechnet mit Ionen: Ladungsverschiebungen laufen als Aktionspotential das Axon entlang und werden an der Synapse chemisch weitergereicht.",
+    flow:["Reiz","Schwelle −55 mV","Na⁺ strömt ein → Depolarisation","+30 mV","K⁺ strömt aus → Repolarisation","Hyperpolarisation","Ruhepotential −70 mV"],
+    terms:["Dendrit","Soma","Axon","Myelinscheide","Ranvier-Schnürring","Ruhepotential","Depolarisation","Repolarisation","Schwellenwert","Alles-oder-nichts","Refraktärzeit","saltatorisch","Synapse","Neurotransmitter","EPSP","IPSP","Summation","Na⁺/K⁺-Pumpe"],
+    concepts:[
+      {h:"Ruhepotential −70 mV",d:"Entsteht durch K⁺-Leckkanäle (K⁺ strömt aus) plus die Na⁺/K⁺-Pumpe, die unter ATP-Verbrauch 3 Na⁺ raus und 2 K⁺ rein befördert. Innen bleibt es negativ."},
+      {h:"Alles-oder-nichts",d:"Ab der Schwelle läuft das AP immer gleich stark ab. Die Reizstärke steckt in der Frequenz der APs, nicht in ihrer Höhe. Die Refraktärzeit sorgt für die Einbahnrichtung."},
+      {h:"Leitungsgeschwindigkeit",d:"Dick + myelinisiert = schnell. An myelinisierten Axonen springt das AP von Schnürring zu Schnürring (saltatorisch) statt kontinuierlich zu wandern."},
+      {h:"Synapse in 5 Schritten",d:"AP am Endknöpfchen → Ca²⁺ strömt ein → Vesikel verschmelzen → Transmitter diffundiert über den Spalt → Rezeptor öffnet Kanäle → EPSP oder IPSP. Danach: Abbau oder Wiederaufnahme."},
+      {h:"Wo Gifte angreifen",d:"Immer an einer Stelle dieser Kette — Kanal blockieren, Rezeptor besetzen, Abbau hemmen oder Ausschüttung verhindern. Koffein blockiert Adenosinrezeptoren, das Müdigkeitssignal fällt weg."},
+      {h:"Summation entscheidet",d:"Am Axonhügel werden alle EPSP und IPSP verrechnet — räumlich (mehrere Synapsen) und zeitlich (schnell hintereinander). Erst wenn die Summe die Schwelle erreicht, feuert die Zelle."},
+      {h:"Reflexbogen",d:"Rezeptor → sensorisches (afferentes) Neuron → Rückenmark → motorisches (efferentes) Neuron → Muskel. Der Kniesehnenreflex ist monosynaptisch — das Gehirn ist nicht dazwischengeschaltet."},
+    ],
+    pairs:[["EPSP (erregend)","IPSP (hemmend)"],["kontinuierlich","saltatorisch"],["Sympathikus","Parasympathikus"]],
+  }},
+  { id:"horm", name:"Hormonsystem", tag:"mittel", blocks:4, pages:"S. 483–484 · 490–491", items:[
     {t:"Stressreaktion",pg:"S. 490–491"},
     {t:"Hypothalamus / Hypophyse",pg:"S. 484 Abb. 1 & 2"},
     {t:"Hydrophile vs. lipophile Hormone",pg:"S. 483 Abb. 2"},
     {t:"Endokrine Disruptoren",pg:"Unterlagen"},
-  ]},
-  { id:"auge", name:"Das Auge", tag:"tief", blocks:1.5, pages:"S. 452–456", items:[
+  ], sum:{
+    core:"Hormone sind Botenstoffe im Blut: langsamer als Nerven, dafür weitreichend und lang wirksam — und über Rückkopplung fein geregelt.",
+    flow:["Hypothalamus","Hypophyse","Drüse","Hormon im Blut","Zielzelle mit Rezeptor","Rückmeldung hemmt oben"],
+    terms:["endokrin","Hypothalamus","Hypophyse","Zielzelle","Rezeptor","negative Rückkopplung","hydrophil","lipophil","second messenger","Adrenalin","Cortisol","endokriner Disruptor"],
+    concepts:[
+      {h:"Hydrophil (z. B. Adrenalin, Insulin)",d:"Kommt nicht durch die Membran. Rezeptor sitzt aussen, das Signal wird per second messenger ins Zellinnere weitergegeben: schnelle Wirkung, kurze Dauer."},
+      {h:"Lipophil (z. B. Cortisol, Östrogen)",d:"Steroide, kommen durch die Membran. Rezeptor liegt im Zellinnern, der Komplex wirkt direkt an der DNA und schaltet Gene an: langsame Wirkung, lange Dauer."},
+      {h:"Stress läuft zweistufig",d:"Sekunden: Sympathikus → Adrenalin (Herzfrequenz, Blutdruck, Energie). Minuten bis Stunden: Hypothalamus → Hypophyse → Nebennierenrinde → Cortisol (Blutzucker hoch, Immunsystem gedämpft)."},
+      {h:"Endokrine Disruptoren",d:"Fremdstoffe, deren Molekülform einem Hormon ähnelt. Sie besetzen dessen Rezeptor und wirken wie das Hormon oder blockieren es — dieselbe Schlüssel-Schloss-Logik wie bei Enzymen."},
+      {h:"Nerven- vs. Hormonsystem",d:"Nerven: elektrisch, sehr schnell, gezielt an eine Zelle, kurz. Hormone: chemisch, langsam, an alle Zellen mit passendem Rezeptor, lang."},
+    ],
+    pairs:[["hydrophil","lipophil"],["Adrenalin (schnell)","Cortisol (lang)"],["Nervensystem","Hormonsystem"]],
+  }},
+  { id:"auge", name:"Das Auge", tag:"tief", blocks:3, pages:"S. 452–456", items:[
     {t:"Auge als Lichtsinnesorgan",pg:"S. 452–453"},
     {t:"Farbwahrnehmung",pg:"S. 456"},
-  ]},
-  { id:"herz", name:"Herz-Kreislauf & Anatomie", tag:"mittel", blocks:3, pages:"S. 248–255", items:[
+  ], sum:{
+    core:"Das Auge bündelt Licht auf die Netzhaut; dort wandeln Stäbchen und Zapfen es in Nervensignale um.",
+    flow:["Licht","Hornhaut","Pupille","Linse","Glaskörper","Netzhaut","Sehnerv","Gehirn"],
+    terms:["Hornhaut","Iris","Pupille","Linse","Akkommodation","Netzhaut","Stäbchen","Zapfen","gelber Fleck","blinder Fleck","Sehnerv","Dreifarbentheorie"],
+    concepts:[
+      {h:"Stäbchen",d:"Sehr lichtempfindlich, aber farbenblind. Liegen vor allem am Rand der Netzhaut — deshalb siehst du in der Dämmerung nur Graustufen und Bewegung besser aus dem Augenwinkel."},
+      {h:"Zapfen",d:"Drei Typen (rot-, grün-, blauempfindlich), brauchen viel Licht, liefern Farbe und Schärfe. Dicht gepackt im gelben Fleck — der Stelle des schärfsten Sehens."},
+      {h:"Farbe = Mischverhältnis",d:"Es gibt keine „gelben Zapfen“. Gelb entsteht, wenn rot- und grünempfindliche Zapfen gleichzeitig erregt werden — das Gehirn wertet das Verhältnis der drei Signale aus."},
+      {h:"Akkommodation",d:"Ziliarmuskel angespannt → Linse wird kugelig → Nahsehen. Ziliarmuskel entspannt → Linse flach → Fernsehen. Der entspannte Zustand ist der für die Ferne."},
+      {h:"Blinder Fleck",d:"Austrittsstelle des Sehnervs, dort sitzen keine Sinneszellen. Du merkst nichts davon, weil das Gehirn die Lücke aus der Umgebung ergänzt."},
+    ],
+    pairs:[["Stäbchen","Zapfen"],["gelber Fleck","blinder Fleck"]],
+  }},
+  { id:"herz", name:"Herz-Kreislauf & Anatomie", tag:"mittel", blocks:5, pages:"S. 248–255", items:[
     {t:"Lage der Organe / Torsoskizze",pg:"Praktikum"},
     {t:"Das Herz",pg:"S. 248–249"},
     {t:"Blutkreislauf — Struktur",pg:"S. 250–251"},
     {t:"Das Blut: Zusammensetzung & Wundheilung",pg:"S. 252–253"},
     {t:"Übersicht „Wissen kompakt“",pg:"S. 255"},
-  ]},
-  { id:"immun", name:"Immunologie", tag:"hoch", blocks:3.5, pages:"S. 256–265 · 82", items:[
+  ], sum:{
+    core:"Zwei hintereinandergeschaltete Kreisläufe, angetrieben von einer Doppelpumpe mit Ventilen — Transport von Gasen, Nährstoffen, Wärme und Abwehrzellen.",
+    flow:["Körper","rechter Vorhof","rechte Kammer","Lunge (O₂ auf)","linker Vorhof","linke Kammer","Körper"],
+    terms:["Vorhof","Kammer","Segelklappe","Taschenklappe","Systole","Diastole","Lungenkreislauf","Körperkreislauf","Arterie","Vene","Kapillare","Erythrozyt","Leukozyt","Thrombozyt","Plasma","Hämoglobin","Fibrin"],
+    concepts:[
+      {h:"Die häufigste Falle",d:"Arterie heisst „vom Herzen weg“, Vene „zum Herzen hin“ — nicht sauerstoffreich bzw. -arm. Im Lungenkreislauf ist es genau umgekehrt: die Lungenarterie führt O₂-armes Blut."},
+      {h:"Klappen als Ventile",d:"Segelklappen zwischen Vorhof und Kammer, Taschenklappen an den Ausgängen. Sie erzwingen die Einbahnrichtung. Systole = Kammer presst aus, Diastole = Kammer füllt sich."},
+      {h:"Linke Kammer ist dicker",d:"Sie pumpt in den ganzen Körper, die rechte nur in die Lunge. Struktur passt zur Funktion — ein Basiskonzept, das in der Prüfung gern abgefragt wird."},
+      {h:"Kapillaren",d:"Einschichtige Wand, riesige Gesamtoberfläche, sehr langsamer Fluss. Genau diese drei Eigenschaften machen den Stoffaustausch erst möglich."},
+      {h:"Blutbestandteile",d:"Plasma (~55 %), Erythrozyten (Hämoglobin, O₂-Transport, kernlos), Leukozyten (Abwehr), Thrombozyten (Gerinnung). Wundheilung: Thrombozyten verkleben → Fibrinnetz → Schorf."},
+    ],
+    pairs:[["Arterie","Vene"],["Systole","Diastole"],["Lungenkreislauf","Körperkreislauf"]],
+  }},
+  { id:"immun", name:"Immunologie", tag:"hoch", blocks:6, pages:"S. 256–265 · 82", items:[
     {t:"Zellen des Immunsystems",pg:"S. 256"},
     {t:"Unspezifische Immunabwehr",pg:"S. 257"},
     {t:"Antigen & Antikörper",pg:"S. 259 Abb."},
     {t:"Humorale & zelluläre Immunantwort",pg:"S. 260–261"},
     {t:"Aktive vs. passive Immunisierung",pg:"S. 264–265"},
     {t:"Blutgruppen AB0",pg:"S. 82"},
-  ]},
-  { id:"enz", name:"Enzyme, Verdauung & Biomoleküle", tag:"hoch", blocks:3.5, pages:"S. 45–49 · 195–207 · 244", items:[
+  ], sum:{
+    core:"Zwei Systeme greifen ineinander: eine sofort verfügbare unspezifische Abwehr und eine langsamere spezifische Abwehr, die dafür lernt und sich erinnert.",
+    flow:["Erreger dringt ein","Makrophage frisst & präsentiert Antigen","T-Helferzelle aktiviert","B-Zelle teilt sich","Plasmazelle produziert Antikörper","Gedächtniszellen bleiben"],
+    terms:["Antigen","Antikörper","Makrophage","Granulozyt","Lymphozyt","T-Helferzelle","T-Killerzelle","B-Zelle","Plasmazelle","Gedächtniszelle","Phagozytose","Schlüssel-Schloss","Impfung","AB0"],
+    concepts:[
+      {h:"Unspezifisch",d:"Haut und Schleimhäute als Barriere, dann Fresszellen und Entzündungsreaktion. Sofort einsatzbereit, gegen alles gleich, ohne Gedächtnis."},
+      {h:"Humoral vs. zellulär",d:"Humoral: B-Zellen → Plasmazellen → Antikörper, wirkt gegen frei im Blut schwimmende Erreger. Zellulär: T-Killerzellen zerstören bereits infizierte und entartete Körperzellen."},
+      {h:"Antikörper",d:"Y-förmiges Protein, dessen variable Enden nach dem Schlüssel-Schloss-Prinzip genau zu einem Antigen passen. Wirkung: verklumpen, neutralisieren, für Fresszellen markieren."},
+      {h:"Aktiv vs. passiv",d:"Aktiv (Impfung): abgeschwächte Erreger, der Körper bildet selbst Antikörper und Gedächtniszellen — Schutz kommt spät, hält lang. Passiv (Serum): fertige Antikörper — wirkt sofort, ist aber schnell wieder weg."},
+      {h:"Zweitkontakt",d:"Dank Gedächtniszellen läuft die Antwort viel schneller und stärker ab — deshalb wird man dieselbe Krankheit oft kein zweites Mal spürbar."},
+      {h:"AB0-Logik",d:"Antigene sitzen auf den Erythrozyten, die passenden Antikörper im Plasma — und zwar immer gegen das Antigen, das man selbst nicht hat. 0 ist Universalspender, AB Universalempfänger."},
+    ],
+    pairs:[["unspezifisch","spezifisch"],["humoral","zellulär"],["aktive Immun.","passive Immun."]],
+  }},
+  { id:"enz", name:"Enzyme, Verdauung & Biomoleküle", tag:"hoch", blocks:6, pages:"S. 45–49 · 195–207 · 244", items:[
     {t:"Biomoleküle / Baustoffe der Zellen",pg:"S. 45–49"},
     {t:"Darmzotten & Nährstoffaufnahme",pg:"S. 41, 244–245"},
     {t:"Verdauungsorgane — Übersicht",pg:"S. 199"},
@@ -479,18 +685,54 @@ const TOPICS = [
     {t:"Substrat- & Wirkungsspezifität",pg:"S. 196–197"},
     {t:"Enzymaktivität & Abhängigkeiten",pg:"S. 202–205"},
     {t:"Enzymhemmungen + Anwendungen",pg:"S. 206–207"},
-  ]},
-  { id:"atm", name:"Atmung", tag:"mittel", blocks:1.5, pages:"S. 242–243 + Dossier", items:[
+  ], sum:{
+    core:"Enzyme sind Biokatalysatoren, die passgenau ein Substrat umsetzen. Verdauung ist im Kern nichts anderes als eine Enzymstrasse: Polymere werden zu Monomeren zerlegt.",
+    flow:["Substrat","Enzym-Substrat-Komplex","Reaktion","Produkt","Enzym wieder frei"],
+    terms:["Kohlenhydrate","Lipide","Proteine","Aminosäure","Monomer","Polymer","Katalysator","Aktivierungsenergie","aktives Zentrum","Substratspezifität","Wirkungsspezifität","Denaturierung","kompetitive Hemmung","allosterische Hemmung","Amylase","Pepsin","Lipase","Darmzotte"],
+    concepts:[
+      {h:"Was ein Katalysator tut",d:"Er senkt die Aktivierungsenergie und beschleunigt so die Reaktion. Er verschiebt das Gleichgewicht nicht und geht unverändert aus der Reaktion hervor — dieselbe Enzymmoleküle arbeiten also immer weiter."},
+      {h:"Zwei Spezifitäten",d:"Substratspezifität: welches Molekül passt ins aktive Zentrum. Wirkungsspezifität: welche Reaktion damit gemacht wird. Beides muss stimmen (Schlüssel-Schloss, genauer: induced fit)."},
+      {h:"Temperatur und pH",d:"Beides ergibt eine Optimumkurve. Über dem Temperaturoptimum denaturiert das Protein — die Raumstruktur zerfällt, das aktive Zentrum passt nicht mehr, und zwar unumkehrbar. Der pH-Wert ist organabhängig: Pepsin sauer im Magen, Trypsin basisch im Dünndarm."},
+      {h:"Hemmung",d:"Kompetitiv: der Hemmstoff ähnelt dem Substrat und besetzt das aktive Zentrum — durch viel Substrat verdrängbar. Allosterisch: der Hemmstoff bindet woanders und verformt das aktive Zentrum — nicht durch Substrat aufhebbar."},
+      {h:"Verdauung als Zerlegung",d:"Stärke → Glucose (Amylase), Proteine → Aminosäuren (Pepsin, Trypsin), Fette → Glycerin + Fettsäuren (Lipase, nach Emulgierung durch Galle). Nur Monomere sind klein genug zum Aufnehmen."},
+      {h:"Oberfläche ist alles",d:"Darmfalten, Zotten und Mikrovilli vergrössern die Aufnahmefläche auf ein Vielfaches — dasselbe Prinzip wie Alveolen in der Lunge und Wurzelhaare bei Pflanzen."},
+    ],
+    pairs:[["Substratspezifität","Wirkungsspezifität"],["kompetitiv","allosterisch"],["Polymer","Monomer"]],
+  }},
+  { id:"atm", name:"Atmung", tag:"mittel", blocks:3, pages:"S. 242–243 + Dossier", items:[
     {t:"Lunge & Atmung",pg:"S. 242–243"},
     {t:"Dossier- & Praktikumsinhalte",pg:"Teams"},
-  ]},
-  { id:"zelle", name:"Zelle & Energie", tag:"mittel", blocks:2, pages:"S. 41–42 · 216–217", items:[
+  ], sum:{
+    core:"Grosse Fläche, kurze Wege, dauernd ein Konzentrationsunterschied — mehr braucht es nicht, damit O₂ ohne Energieaufwand ins Blut diffundiert.",
+    flow:["Nase","Luftröhre","Bronchien","Bronchiolen","Alveole","Kapillare","Hämoglobin","Körperzelle"],
+    terms:["Trachea","Bronchien","Alveole","Diffusion","Konzentrationsgefälle","Hämoglobin","Zwerchfell","Zwischenrippenmuskeln","Vitalkapazität","Zellatmung"],
+    concepts:[
+      {h:"Alveolen",d:"Rund 300 Millionen Bläschen mit etwa 100 m² Gesamtfläche, hauchdünne Wand, dicht von Kapillaren umsponnen. Die drei Eigenschaften sind die Antwort auf jede „Warum so effizient?“-Frage."},
+      {h:"Diffusion, nicht Pumpe",d:"O₂ und CO₂ wandern rein passiv entlang ihres Konzentrationsgefälles. Weil das Blut ständig weiterfliesst und die Luft ständig gewechselt wird, bleibt das Gefälle erhalten."},
+      {h:"Atemmechanik",d:"Einatmen ist aktiv: Zwerchfell senkt sich, Rippen heben sich, Brustraum wird grösser, Unterdruck saugt Luft ein. Ausatmen erfolgt in Ruhe passiv durch Rückstellkräfte."},
+      {h:"Äussere ≠ innere Atmung",d:"Äussere Atmung ist der Gasaustausch in der Lunge. Innere Atmung ist die Zellatmung im Mitochondrium: Glucose + O₂ → CO₂ + H₂O + ATP. Das eine liefert den Stoff, das andere verbraucht ihn."},
+    ],
+    pairs:[["Einatmung (aktiv)","Ausatmung (passiv)"],["äussere Atmung","Zellatmung"]],
+  }},
+  { id:"zelle", name:"Zelle & Energie", tag:"mittel", blocks:4, pages:"S. 41–42 · 216–217", items:[
     {t:"Zellbestandteile & Funktion",pg:"S. 42"},
     {t:"Tierische Zellen & Gewebe",pg:"S. 41"},
     {t:"Energieübertragung durch ATP",pg:"S. 216"},
     {t:"Basiskonzept Stoff- & Energieumwandlung",pg:"S. 217"},
-  ]},
-  { id:"molgen", name:"Molekulargenetik", tag:"hoch", blocks:5, pages:"S. 98–128", items:[
+  ], sum:{
+    core:"Die Zelle ist durch Membranen in Arbeitsräume geteilt; ATP ist die universelle Energiewährung, die alle diese Räume miteinander verrechnen.",
+    flow:["Nährstoff","Zellatmung im Mitochondrium","ATP","Arbeit in der Zelle","ADP + P","wieder aufladen"],
+    terms:["Zellkern","Mitochondrium","raues ER","glattes ER","Golgi-Apparat","Ribosom","Lysosom","Zellmembran","Kompartimentierung","Prokaryot","Eukaryot","ATP","ADP","Gewebe"],
+    concepts:[
+      {h:"Kompartimentierung",d:"Membranen trennen Reaktionsräume voneinander. So laufen unverträgliche Reaktionen gleichzeitig in einer Zelle ab — z. B. Verdauung im Lysosom, ohne dass sich die Zelle selbst verdaut."},
+      {h:"Der Proteinweg",d:"Ribosom am rauen ER stellt das Protein her → ER faltet und schleust → Golgi verpackt und adressiert → Vesikel bringt es ans Ziel oder nach draussen."},
+      {h:"Mitochondrium",d:"Kraftwerk der Zelle: Zellatmung liefert ATP. Doppelmembran mit stark gefalteter Innenmembran (Oberfläche!), dazu eigene DNA und eigene Ribosomen."},
+      {h:"ATP ist Währung, kein Speicher",d:"ATP → ADP + Phosphat setzt Energie frei; energieliefernde Reaktionen laden es wieder auf. Es wird ständig umgesetzt, aber kaum gelagert — Fett und Stärke sind die Speicher."},
+      {h:"Ebenen",d:"Zelle → Gewebe → Organ → Organsystem → Organismus. Auf jeder Ebene gilt dasselbe Basiskonzept: Struktur und Funktion passen zusammen."},
+    ],
+    pairs:[["Prokaryot","Eukaryot"],["raues ER","glattes ER"],["ATP","ADP"]],
+  }},
+  { id:"molgen", name:"Molekulargenetik", tag:"hoch", blocks:9, pages:"S. 98–128", items:[
     {t:"Molekularer Aufbau der DNA",pg:"S. 98–100"},
     {t:"Molekularer Aufbau der RNA",pg:"S. 118"},
     {t:"DNA-Replikation (molekular)",pg:"S. 102"},
@@ -499,20 +741,58 @@ const TOPICS = [
     {t:"Transkription",pg:"S. 120–121"},
     {t:"Translation",pg:"S. 123–125"},
     {t:"Basiskonzepte (Repro / Struktur / Info)",pg:"S. 112, 122, 128"},
-  ]},
-  { id:"tech", name:"Arbeitstechniken", tag:"mittel", blocks:2.5, pages:"S. 106–108 + Unterlagen", items:[
+  ], sum:{
+    core:"Die DNA ist ein Text aus vier Buchstaben. Er wird exakt kopiert (Replikation) und in Proteine übersetzt (Transkription + Translation) — beides funktioniert nur wegen der Basenpaarung.",
+    flow:["DNA","Transkription im Zellkern","mRNA","Ribosom","Translation mit tRNA","Protein"],
+    terms:["Nukleotid","Desoxyribose","Doppelhelix","antiparallel","komplementär","semikonservativ","Helicase","DNA-Polymerase","Leitstrang","Folgestrang","mRNA","tRNA","Codon","Anticodon","Triplett","Promotor","RNA-Polymerase","Ribosom","Startcodon","Stoppcodon"],
+    concepts:[
+      {h:"Bauplan der DNA",d:"Nukleotid = Phosphat + Desoxyribose + Base. Zucker-Phosphat aussen, Basen innen. A paart mit T (2 Wasserstoffbrücken), G mit C (3) — deshalb ist ein Strang immer aus dem anderen rekonstruierbar."},
+      {h:"Replikation ist semikonservativ",d:"Helicase öffnet, Polymerase ergänzt komplementär. Jeder Tochterstrang besteht aus einem alten und einem neuen Strang — genau das hat Meselson-Stahl mit schwerem Stickstoff gezeigt."},
+      {h:"Warum es einen Folgestrang gibt",d:"Die Polymerase kann nur in 5'→3'-Richtung arbeiten, die Stränge liegen aber antiparallel. Ein Strang läuft durch (Leitstrang), der andere entsteht in Stücken (Okazaki-Fragmente), die verknüpft werden."},
+      {h:"Der genetische Code",d:"Drei Basen = ein Codon = eine Aminosäure. Er ist redundant (mehrere Codons pro Aminosäure), aber eindeutig (ein Codon bedeutet nie zwei Dinge) und für fast alle Lebewesen gleich."},
+      {h:"Transkription",d:"RNA-Polymerase bindet am Promotor und schreibt einen Genabschnitt in mRNA um: U statt T, Ribose statt Desoxyribose, Einzelstrang. Die mRNA verlässt den Kern."},
+      {h:"Translation",d:"Ribosom liest die mRNA ab Startcodon AUG. Die tRNA bringt mit ihrem Anticodon die passende Aminosäure, die Kette wächst, bis ein Stoppcodon kommt. Ergebnis: Aminosäuresequenz = Primärstruktur."},
+      {h:"DNA vs. RNA",d:"Desoxyribose/Ribose, T/U, Doppelstrang/Einzelstrang, langlebiger Speicher/kurzlebige Arbeitskopie."},
+    ],
+    pairs:[["DNA","RNA"],["Transkription","Translation"],["Codon","Anticodon"]],
+  }},
+  { id:"tech", name:"Arbeitstechniken", tag:"mittel", blocks:5, pages:"S. 106–108 + Unterlagen", items:[
     {t:"PCR",pg:"S. 106–107"},
     {t:"Gelelektrophorese",pg:"S. 108"},
     {t:"Genetischer Fingerabdruck",pg:"Unterlagen"},
     {t:"Sanger-Sequenzierung",pg:"Unterlagen"},
-  ]},
-  { id:"mut", name:"Mutationen & Gentechnik", tag:"mittel", blocks:2.5, pages:"S. 137–138 · 170–175", items:[
+  ], sum:{
+    core:"Alle vier Techniken nutzen nur zwei Eigenschaften der DNA: dass Basen komplementär paaren und dass DNA negativ geladen ist.",
+    flow:["95 °C: Stränge trennen","~55 °C: Primer anlagern","72 °C: Taq verlängert","Zyklus wiederholen","2ⁿ Kopien"],
+    terms:["PCR","Denaturierung","Primer","Elongation","Taq-Polymerase","Thermocycler","Gelelektrophorese","Fragmentlänge","STR","genetischer Fingerabdruck","Sanger","Didesoxynukleotid","Kettenabbruch"],
+    concepts:[
+      {h:"PCR = vervielfältigen",d:"Drei Temperaturschritte im Zyklus. Die Primer legen fest, welcher Abschnitt kopiert wird. Taq-Polymerase stammt aus einem Bakterium heisser Quellen und übersteht die 95 °C — nur deshalb funktioniert die Automatisierung."},
+      {h:"Elektrophorese = trennen",d:"DNA ist wegen der Phosphatgruppen negativ und wandert im elektrischen Feld zum Pluspol. Kurze Fragmente kommen im Gel weiter als lange — es entsteht ein Bandenmuster nach Länge."},
+      {h:"Genetischer Fingerabdruck",d:"Bestimmte Abschnitte (STRs) wiederholen sich bei jedem Menschen unterschiedlich oft. PCR vervielfältigt sie, das Gel trennt sie — die Bandenmuster werden verglichen."},
+      {h:"Sanger-Sequenzierung",d:"Dem Ansatz werden Didesoxynukleotide beigemischt. Wird eines eingebaut, bricht die Kette ab. So entstehen Fragmente jeder möglichen Länge; aus ihrer Reihenfolge im Gel liest man die Basenabfolge ab."},
+      {h:"Merksatz",d:"PCR macht viel, Elektrophorese macht sichtbar, Sanger macht lesbar."},
+    ],
+    pairs:[["PCR (vermehren)","Elektrophorese (trennen)"],["Primer","Polymerase"]],
+  }},
+  { id:"mut", name:"Mutationen & Gentechnik", tag:"mittel", blocks:4, pages:"S. 137–138 · 170–175", items:[
     {t:"Genmutationen",pg:"S. 137–138"},
     {t:"Einführung in die Gentechnik",pg:"S. 170–171"},
     {t:"Transgene Organismen & Restriktionsenzyme",pg:"S. 172–175"},
     {t:"Soma- vs. Keimbahnzellen",pg:"Unterlagen"},
-  ]},
-  { id:"evo", name:"Evolution", tag:"hoch", blocks:4, pages:"S. 498–549", items:[
+  ], sum:{
+    core:"Zufällige Änderungen im DNA-Text sind der Rohstoff der Evolution. Macht man dieselben Änderungen gezielt, heisst es Gentechnik.",
+    flow:["Restriktionsenzym schneidet","Sticky Ends","Ligase verknüpft","Plasmid als Vektor","Bakterium vermehrt sich","Produkt, z. B. Insulin"],
+    terms:["Punktmutation","Substitution","Insertion","Deletion","Rasterverschiebung","stumm","missense","nonsense","Mutagen","Restriktionsenzym","Sticky Ends","Ligase","Plasmid","Vektor","transgen","Somazelle","Keimbahnzelle"],
+    concepts:[
+      {h:"Substitution",d:"Eine Base ausgetauscht. Folge hängt vom Code ab: stumm (Redundanz — dieselbe Aminosäure), missense (andere Aminosäure) oder nonsense (vorzeitiges Stoppcodon, Protein bricht ab)."},
+      {h:"Rasterverschiebung",d:"Insertion oder Deletion einer Base verschiebt das Leseraster ab dieser Stelle. Alle folgenden Tripletts werden falsch gelesen — deshalb meist gravierender als eine Substitution."},
+      {h:"Restriktionsenzyme",d:"Schneiden an palindromischen Erkennungssequenzen und hinterlassen versetzte Enden. Weil dasselbe Enzym überall dieselben Sticky Ends erzeugt, passen fremde DNA und Plasmid zusammen — die Ligase klebt."},
+      {h:"Plasmid als Vektor",d:"Ringförmige Bakterien-DNA. Gen einbauen, Bakterium aufnehmen lassen, vermehren — die Zelle produziert das Protein. So wird Humaninsulin hergestellt."},
+      {h:"Soma- vs. Keimbahnzelle",d:"Eingriff in Somazellen bleibt auf die behandelte Person beschränkt. Eingriff in Keimbahnzellen wird an alle Nachkommen weitergegeben — genau da verläuft die ethische Grenze."},
+    ],
+    pairs:[["Substitution","Rasterverschiebung"],["Somazelle","Keimbahnzelle"],["Mutation","Gentechnik"]],
+  }},
+  { id:"evo", name:"Evolution", tag:"hoch", blocks:7, pages:"S. 498–549", items:[
     {t:"Biodiversität",pg:"S. 498–499"},
     {t:"Homologie & Analogie (je 1 Bsp.)",pg:"S. 526–528"},
     {t:"Vergleich von Aminosäuresequenzen",pg:"S. 534–535"},
@@ -522,12 +802,31 @@ const TOPICS = [
     {t:"Natürliche Selektion",pg:"S. 548–549"},
     {t:"Synthetische Evolutionstheorie",pg:"S. 523"},
     {t:"Artbildung (Bsp.) + Verwandtschaft",pg:"S. 529 + Unterlagen"},
-  ]},
+  ], sum:{
+    core:"Variation entsteht zufällig, Selektion wirkt gerichtet. Aus diesen zwei Sätzen folgen Anpassung, Artbildung und die ganze Vielfalt.",
+    flow:["Mutation & Rekombination","Variation in der Population","Selektionsdruck","Allelfrequenz verschiebt sich","Separation","neue Art"],
+    terms:["Biodiversität","Homologie","Analogie","konvergent","divergent","rudimentär","Genpool","Allelfrequenz","Rekombination","Gendrift","Flaschenhals","Gründereffekt","Selektionsdruck","Fitness","Separation","allopatrisch","sympatrisch","molekulare Uhr"],
+    concepts:[
+      {h:"Homologie vs. Analogie",d:"Homolog: gleicher Bauplan und gemeinsamer Ursprung, oft verschiedene Funktion (Wirbeltierextremität) → Beleg für Verwandtschaft. Analog: gleiche Funktion, verschiedener Ursprung (Vogel- und Insektenflügel) → Beleg für Anpassung, nicht für Verwandtschaft."},
+      {h:"Molekulare Belege",d:"Je ähnlicher Aminosäuresequenz oder DNA zweier Arten, desto näher verwandt. Die Zahl der Unterschiede schätzt die Zeit seit der Trennung (molekulare Uhr); die DNA-Hybridisierung nutzt dasselbe Prinzip über die Bindungsstärke."},
+      {h:"Der häufigste Denkfehler",d:"Merkmale entstehen nicht, weil sie nötig sind. Mutationen passieren zufällig und ungerichtet — erst die Selektion sortiert im Nachhinein. Nie „die Giraffe hat sich einen langen Hals gewachsen“."},
+      {h:"Gendrift",d:"Zufällige Verschiebung der Allelfrequenzen, in kleinen Populationen entscheidend. Flaschenhals: Population bricht ein, nur ein zufälliger Rest bleibt. Gründereffekt: wenige Individuen besiedeln ein neues Gebiet."},
+      {h:"Fitness",d:"Fortpflanzungserfolg, nicht Kraft oder Grösse. Wer die meisten überlebensfähigen Nachkommen hat, ist evolutionär am fittesten."},
+      {h:"Artbildung",d:"Braucht Trennung des Genpools plus Zeit: allopatrisch (geografische Barriere) oder sympatrisch (ökologische Trennung im selben Gebiet). Ergebnis ist eine Fortpflanzungsbarriere — dann sind es zwei Arten."},
+      {h:"Synthetische Theorie",d:"Verbindet Darwins Selektion mit Genetik und Populationsbiologie: Evolution ist die Veränderung von Allelfrequenzen im Genpool einer Population — nicht die Veränderung eines Individuums."},
+    ],
+    pairs:[["Homologie","Analogie"],["Mutation (zufällig)","Selektion (gerichtet)"],["allopatrisch","sympatrisch"]],
+  }},
 ];
 
-const TOTAL_BLOCKS = TOPICS.reduce((s,t)=>s+t.blocks,0); // 46.5
-const GRID_CELLS = Math.round(TOTAL_BLOCKS);              // 47
-const NEED_TOTAL = 90;                                    // full prep incl. revision + simulation
+const BLOCK_MIN     = 25;                                    // Minuten pro Block
+const TOTAL_BLOCKS  = TOPICS.reduce((s,t)=>s+t.blocks,0);    // 83
+const GRID_CELLS    = Math.round(TOTAL_BLOCKS);              // 83
+const PHASE2_BLOCKS = 50;                                    // Aktivphase
+const PHASE3_BLOCKS = 27;                                    // Prüfungsphase
+const REVIEW_BLOCKS = PHASE2_BLOCKS + PHASE3_BLOCKS;         // 77
+const NEED_TOTAL    = TOTAL_BLOCKS + REVIEW_BLOCKS;          // 160
+const LERNTAGE_WOCHE = 5;
 const STORE_KEY = "matura-bio-progress-v1";
 
 let checked = new Set();
@@ -544,15 +843,43 @@ const hasStore = (function(){
 function load(){
   if(!hasStore) return;
   try{ const raw = window.localStorage.getItem(STORE_KEY); if(raw) checked=new Set(JSON.parse(raw)); }
-  catch(e){ /* key not set yet */ }
+  catch(e){ /* noch nichts gespeichert */ }
 }
 function save(){
   if(!hasStore) return;
   try{ window.localStorage.setItem(STORE_KEY, JSON.stringify([...checked])); }catch(e){}
 }
 
-/* ---------- render topic cards ---------- */
+/* ---------- helpers ---------- */
 function itemId(tid,i){ return tid+"#"+i; }
+function hrs(blocks){ return Math.round(blocks*BLOCK_MIN/60*10)/10; }
+function r1(n){ return Math.round(n*10)/10; }
+
+/* ---------- render topic cards ---------- */
+function renderSummary(t){
+  const s = t.sum;
+  if(!s) return "";
+  const flow = s.flow ? `
+    <div class="sum-lbl">Ablauf</div>
+    <div class="flow">${s.flow.map(f=>`<span class="fstep">${f}</span>`).join('<span class="farr">→</span>')}</div>` : "";
+  const terms = s.terms ? `
+    <div class="sum-lbl">Begriffe, die sitzen müssen</div>
+    <div class="terms">${s.terms.map(x=>`<span class="term">${x}</span>`).join("")}</div>` : "";
+  const concepts = s.concepts ? `
+    <div class="sum-lbl">Grundkonzepte</div>
+    <ul class="concepts">${s.concepts.map(c=>`<li><span><b>${c.h}</b> — ${c.d}</span></li>`).join("")}</ul>` : "";
+  const pairs = s.pairs ? `
+    <div class="sum-lbl">Auseinanderhalten</div>
+    ${s.pairs.map(p=>`<div class="tblrow"><div class="chip">${p[0]}</div><div class="vs">vs</div><div class="chip">${p[1]}</div></div>`).join("")}` : "";
+  return `<details class="sum">
+    <summary>Spickzettel — Begriffe &amp; Grundkonzepte</summary>
+    <div class="sum-body">
+      <div class="sum-core">${s.core}</div>
+      ${flow}${terms}${concepts}${pairs}
+    </div>
+  </details>`;
+}
+
 function buildTopics(){
   const host = document.getElementById("topics");
   host.innerHTML = TOPICS.map(t=>{
@@ -574,6 +901,7 @@ function buildTopics(){
         <div class="tcount"><b class="tc-done">0</b> / ${t.blocks} Blöcke</div>
       </div>
       <ul class="items">${items}</ul>
+      ${renderSummary(t)}
     </article>`;
   }).join("");
 
@@ -610,33 +938,65 @@ function refresh(){
       cells.forEach((c,i)=> c.classList.toggle("on", i < Math.round(fill)));
     }
     const card = document.getElementById("card-"+t.id);
-    if(card) card.querySelector(".tc-done").textContent = (Math.round(d.blocks*10)/10);
+    if(card) card.querySelector(".tc-done").textContent = r1(d.blocks);
   });
 
   // mosaic
   const onCount = Math.round(totalDone);
   document.querySelectorAll("#mosaic .cell").forEach((c,i)=> c.classList.toggle("on", i<onCount));
-  document.getElementById("doneBlocks").textContent = Math.round(totalDone*10)/10;
+  document.getElementById("doneBlocks").textContent = r1(totalDone);
   document.getElementById("pct").textContent = Math.round((totalDone/TOTAL_BLOCKS)*100)+"%";
-  document.getElementById("mini").textContent = (Math.round(totalDone*10)/10)+" / "+GRID_CELLS;
+  document.getElementById("mini").textContent = r1(totalDone)+" / "+GRID_CELLS;
+
+  prognose(totalDone);
 }
 
-/* ---------- calculator ---------- */
-function calc(){
-  const w = Math.max(1, parseInt(document.getElementById("wochen").value)||0);
-  const pw = Math.max(1, parseInt(document.getElementById("pw").value)||0);
-  const cap = w*pw;
-  const perDay5 = (NEED_TOTAL/w)/5;
-  const firstPassWeeks = Math.ceil(GRID_CELLS/pw);
-  let cls="g", verdict="Das reicht locker.";
-  if(cap < NEED_TOTAL){ cls="r"; verdict="Zu knapp — Tempo erhöhen oder priorisieren."; }
-  else if(cap < NEED_TOTAL*1.15){ cls="a"; verdict="Machbar, aber ohne Puffer."; }
-  const recPerWeek = Math.ceil(NEED_TOTAL/w);
-  document.getElementById("calcOut").innerHTML =
+/* ---------- Lernstand & Prognose ---------- */
+function prognose(done){
+  const rest    = Math.max(0, TOTAL_BLOCKS - done);
+  const offen   = rest + REVIEW_BLOCKS;
+  const pctDone = Math.round((done/TOTAL_BLOCKS)*100);
+
+  document.getElementById("stDone").textContent  = r1(done);
+  document.getElementById("stDoneH").textContent = hrs(done)+" h · "+pctDone+"% des Stoffs";
+  document.getElementById("stRest").textContent  = r1(rest);
+  document.getElementById("stRestH").textContent = hrs(rest)+" h";
+  document.getElementById("stRep").textContent   = REVIEW_BLOCKS;
+  document.getElementById("stRepH").textContent  = hrs(REVIEW_BLOCKS)+" h · Phase 2 + 3";
+  document.getElementById("stAll").textContent   = r1(offen);
+  document.getElementById("stAllH").textContent  = hrs(offen)+" h bis zur Prüfungsreife";
+
+  const mark = (TOTAL_BLOCKS/NEED_TOTAL)*100;
+  document.getElementById("trackFill").style.width = Math.min(100,(done/NEED_TOTAL)*100)+"%";
+  document.getElementById("trackTick").style.left  = mark+"%";
+  document.getElementById("trackMid").style.left   = mark+"%";
+
+  const perDay = Math.min(24, Math.max(1, parseInt(document.getElementById("perDay").value)||1));
+  document.getElementById("perDayH").textContent = "= "+hrs(perDay)+" h pro Tag";
+
+  const dFirst = Math.ceil(rest/perDay);
+  const dRep   = Math.ceil(REVIEW_BLOCKS/perDay);
+  const dAll   = dFirst + dRep;
+  const wochen = Math.ceil(dAll/LERNTAGE_WOCHE);
+  const kal    = Math.ceil(dAll/LERNTAGE_WOCHE*7);
+  const ziel   = new Date(Date.now()+kal*86400000)
+                   .toLocaleDateString("de-CH",{day:"numeric",month:"long"});
+
+  let cls="b", verdict;
+  if(rest===0){ cls="g"; verdict="Erstdurchgang geschafft — jetzt zählt nur noch Wiederholen."; }
+  else if(pctDone>=60){ cls="g"; verdict="Gute Basis — du bist über dem Berg."; }
+  else if(pctDone>=25){ cls="a"; verdict="Läuft. Dranbleiben, das Tempo trägt."; }
+  else { cls="b"; verdict="Startphase — jeder Block zählt jetzt doppelt."; }
+
+  const firstTxt = rest===0
+    ? `Der <b>Erstdurchgang steht</b> (${GRID_CELLS} Blöcke).`
+    : `Erstdurchgang: noch <b>${r1(rest)}</b> Blöcke ≈ <b>${dFirst}</b> Lerntage.`;
+
+  document.getElementById("paceOut").innerHTML =
     `<div class="verdict"><span class="dot ${cls}"></span>${verdict}</div>`+
-    `Kapazität: <b>${cap}</b> Blöcke (${w}&nbsp;Wochen × ${pw}). Sichere Vorbereitung braucht ca. <b>${NEED_TOTAL}</b> Blöcke.<br>`+
-    `Empfohlenes Tempo: <b>${recPerWeek}</b> Blöcke/Woche ≈ <b>${(Math.round(perDay5*10)/10)}</b> Blöcke/Tag (bei 5 Lerntagen).<br>`+
-    `Dein Erstdurchgang (47 Blöcke) ist bei diesem Tempo nach ca. <b>${firstPassWeeks}</b> Wochen fertig — danach bleiben ${Math.max(0,w-firstPassWeeks)} Wochen für Wiederholen &amp; Proben.`;
+    `${firstTxt} Danach alles nochmals durcharbeiten (Phase 2 + 3): <b>${REVIEW_BLOCKS}</b> Blöcke ≈ <b>${dRep}</b> Lerntage.<br>`+
+    `Zusammen brauchst du noch rund <b>${dAll}</b> Lerntage (<b>${hrs(offen)}</b> h) — bei ${LERNTAGE_WOCHE} Lerntagen pro Woche etwa <b>${wochen}</b> Wochen.<br>`+
+    `Wenn du heute startest und das Tempo hältst, bist du um den <b>${ziel}</b> herum prüfungsreif.`;
 }
 
 /* ---------- reset ---------- */
@@ -648,11 +1008,36 @@ document.getElementById("resetBtn").addEventListener("click",()=>{
   }
 });
 
+/* ---------- alle Spickzettel auf/zu ---------- */
+document.getElementById("expandBtn").addEventListener("click",(e)=>{
+  const all = [...document.querySelectorAll("details.sum")];
+  const open = all.some(d=>!d.open);
+  all.forEach(d=> d.open = open);
+  e.target.textContent = open ? "Alle Spickzettel schliessen" : "Alle Spickzettel öffnen";
+});
+
+/* ---------- Spickzettel beim Drucken aufklappen ---------- */
+let printing = false;
+window.addEventListener("beforeprint",()=>{
+  if(printing) return;              // beforeprint kann mehrfach feuern
+  printing = true;
+  document.querySelectorAll("details.sum").forEach(d=>{
+    d.dataset.wasOpen = d.open ? "1" : "0";
+    d.open = true;
+  });
+});
+window.addEventListener("afterprint",()=>{
+  if(!printing) return;
+  printing = false;
+  document.querySelectorAll("details.sum").forEach(d=>{
+    d.open = d.dataset.wasOpen === "1";
+  });
+});
+
 /* ---------- init ---------- */
-document.getElementById("wochen").addEventListener("input",calc);
-document.getElementById("pw").addEventListener("input",calc);
+document.getElementById("perDay").addEventListener("input",()=>refresh());
 document.getElementById("persistNote").textContent = hasStore
-  ? "Dein Fortschritt wird automatisch gespeichert."
+  ? "Dein Fortschritt wird automatisch in diesem Browser gespeichert."
   : "Hinweis: In diesem Fenster wird der Fortschritt nur bis zum Neuladen behalten — zum Festhalten drucke dir den Plan aus.";
 
 (function(){
@@ -660,7 +1045,6 @@ document.getElementById("persistNote").textContent = hasStore
   buildMosaic();
   buildTopics();
   refresh();
-  calc();
 })();
 </script>
 </body>
